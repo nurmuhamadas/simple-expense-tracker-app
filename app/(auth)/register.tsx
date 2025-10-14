@@ -4,6 +4,7 @@ import Input from "@/components/input";
 import ScreenWrapper from "@/components/screen-wrapper";
 import Typo from "@/components/typo";
 import { colors, spacingX, spacingY } from "@/constants/theme";
+import { useAuth } from "@/context/auth-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon, UserIcon } from "phosphor-react-native";
@@ -13,22 +14,33 @@ import { Alert, Pressable, StyleSheet, View } from "react-native";
 const RegisterScreen = () => {
   const router = useRouter();
 
+  const { register } = useAuth();
+
   const emailRef = useRef("");
   const nameRef = useRef("");
   const passwordRef = useRef("");
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!emailRef.current || !passwordRef.current || !nameRef.current) {
       Alert.alert("Sign Up", "Please fill in all the fields");
       return;
     }
 
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
+
+    const res = await register(
+      emailRef.current,
+      passwordRef.current,
+      nameRef.current
+    );
+
+    if (!res.success) {
+      Alert.alert("Sign Up", res.message);
+    }
+
+    setIsLoading(false);
   };
 
   return (

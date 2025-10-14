@@ -4,6 +4,7 @@ import Input from "@/components/input";
 import ScreenWrapper from "@/components/screen-wrapper";
 import Typo from "@/components/typo";
 import { colors, spacingX, spacingY } from "@/constants/theme";
+import { useAuth } from "@/context/auth-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon } from "phosphor-react-native";
@@ -13,21 +14,28 @@ import { Alert, Pressable, StyleSheet, View } from "react-native";
 const LoginScreen = () => {
   const router = useRouter();
 
+  const { login } = useAuth();
+
   const emailRef = useRef("");
   const passwordRef = useRef("");
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!emailRef.current || !passwordRef.current) {
       Alert.alert("Login", "Please fill in all the fields");
       return;
     }
 
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
+
+    const res = await login(emailRef.current, passwordRef.current);
+
+    if (!res.success) {
+      Alert.alert("Login Failed", res.message);
+    }
+
+    setIsLoading(false);
   };
 
   return (
