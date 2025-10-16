@@ -20,6 +20,7 @@ export type AuthContextType = {
     password: string,
     name: string
   ) => Promise<Response<null>>;
+  updateUserData: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -83,11 +84,19 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     }
   };
 
-  const updateUserData = async (userId: string) => {
+  const updateUserData = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      console.log("Unauthenticated user");
+      return;
+    }
+
     const { data, error } = await supabase
       .from("users")
       .select("*")
-      .eq("id", userId);
+      .eq("id", user.id);
 
     if (error) {
       console.log(error);
@@ -97,13 +106,18 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        setSession(data.session);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
     const { data } = supabase.auth.onAuthStateChange((_event, _session) => {
       setSession(_session);
       if (_session) {
-        updateUserData(_session.user.id);
+        updateUserData();
         router.replace("/home");
       } else {
         router.replace("/welcome");
@@ -122,6 +136,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
         session,
         login,
         register,
+        updateUserData,
       }}
     >
       {children}
