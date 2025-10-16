@@ -12,7 +12,7 @@ import {
 } from "react";
 
 export type AuthContextType = {
-  session: Session | null;
+  session: Session | null | undefined;
   user: UserDataType | null;
   login: (email: string, password: string) => Promise<Response<null>>;
   register: (
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
   const router = useRouter();
 
   const [user, setUser] = useState<UserDataType | null>(null);
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
 
   const login = async (
     email: string,
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
       return { success: true, data: null };
     } catch (error) {
-      console.log(error);
+      console.log("Login error: ", error);
       return { success: false, message: "Something went wrong" };
     }
   };
@@ -79,7 +79,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
 
       return { success: true, data: null };
     } catch (error) {
-      console.log(error);
+      console.log("Register Error", error);
       return { success: false, message: "Something went wrong" };
     }
   };
@@ -99,7 +99,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
       .eq("id", user.id);
 
     if (error) {
-      console.log(error);
+      console.log("Error fetching user data: ", error);
     }
 
     setUser(data?.[0] ?? null);
@@ -112,7 +112,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
         setSession(data.session);
       })
       .catch((error) => {
-        console.log(error);
+        console.log("Error getting session", error);
       });
     const { data } = supabase.auth.onAuthStateChange((_event, _session) => {
       setSession(_session);
