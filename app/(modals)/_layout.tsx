@@ -4,7 +4,7 @@ const ModalsLayout = () => {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen
-        name="(modals)/profile-modal"
+        name="profile-modal"
         options={{ presentation: "modal", animation: "slide_from_bottom" }}
       />
     </Stack>
