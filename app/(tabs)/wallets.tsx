@@ -1,17 +1,24 @@
+import Loading from "@/components/loading";
 import ScreenWrapper from "@/components/screen-wrapper";
 import Typo from "@/components/typo";
+import WalletListItem from "@/components/wallet-list-item";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import useFetchData from "@/hooks/use-fetch-data";
+import { getAllWalletQuery } from "@/services/wallet-service";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { PlusCircleIcon } from "phosphor-react-native";
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
 
 const WalletsScreen = () => {
   const router = useRouter();
 
+  const { loading, data } = useFetchData(getAllWalletQuery);
+
   const getTotalBalance = () => {
-    return 0;
+    return data.map((wallet) => wallet.amount).reduce((a, b) => a + b, 0);
   };
+
   return (
     <ScreenWrapper style={{ backgroundColor: colors.black }}>
       <View style={styles.container}>
@@ -39,6 +46,18 @@ const WalletsScreen = () => {
               />
             </TouchableOpacity>
           </View>
+
+          {loading && <Loading />}
+
+          {!loading && (
+            <FlatList
+              data={data}
+              renderItem={({ item, index }) => (
+                <WalletListItem item={item} index={index} router={router} />
+              )}
+              contentContainerStyle={styles.listStyle}
+            />
+          )}
         </View>
       </View>
     </ScreenWrapper>

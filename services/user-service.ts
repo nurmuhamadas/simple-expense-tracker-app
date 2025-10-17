@@ -1,5 +1,10 @@
 import { Response } from "@/types/common";
 import { UpdateUserDataType } from "@/types/data";
+import {
+  getErrorResponse,
+  getSuccessResponse,
+  SERVER_ERROR_RESPONSE,
+} from "@/utils/services";
 import { supabase } from "@/utils/supabase";
 
 export const updateUser = async (
@@ -11,10 +16,7 @@ export const updateUser = async (
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return {
-        success: false,
-        message: "You are not logged in",
-      };
+      return getErrorResponse("You are not logged in");
     }
 
     const { data } = await supabase
@@ -22,17 +24,9 @@ export const updateUser = async (
       .update(updatedData)
       .eq("id", user.id);
 
-    return {
-      success: true,
-      data,
-      message: "User updated successfully",
-    };
+    return getSuccessResponse(data, "User updated successfully");
   } catch (error) {
     console.log("Error updating user: ", error);
-
-    return {
-      success: false,
-      message: "Error updating user",
-    };
+    return SERVER_ERROR_RESPONSE;
   }
 };

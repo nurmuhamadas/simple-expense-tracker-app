@@ -1,4 +1,10 @@
+import { STORAGE_NAME } from "@/constants/supabase";
 import { Response } from "@/types/common";
+import {
+  getErrorResponse,
+  getSuccessResponse,
+  SERVER_ERROR_RESPONSE,
+} from "@/utils/services";
 import { supabase } from "@/utils/supabase";
 
 export const getProfileImage = (file?: any) => {
@@ -42,7 +48,7 @@ export const uploadImage = async (
     } as any);
 
     const { data, error } = await supabase.storage
-      .from("expense-tracker")
+      .from(STORAGE_NAME)
       .upload(fileName, formData, {
         cacheControl: "3600",
         upsert: false,
@@ -51,26 +57,21 @@ export const uploadImage = async (
 
     if (error) {
       console.log("Error uploading image", error);
-      return {
-        success: false,
-        message: error.message,
-      };
+      return getErrorResponse(error.message);
     }
 
     const {
       data: { publicUrl },
-    } = supabase.storage.from("expense-tracker").getPublicUrl(data.path);
+    } = supabase.storage.from(STORAGE_NAME).getPublicUrl(data.path);
 
-    return {
-      success: true,
-      data: publicUrl,
-      message: "Image uploaded successfully",
-    };
+    return getSuccessResponse(publicUrl, "Image uploaded successfully");
   } catch (error) {
     console.log("Error uploading image", error);
-    return {
-      success: false,
-      message: "Something went wrong",
-    };
+    return SERVER_ERROR_RESPONSE;
   }
+};
+
+export const deleteImageByPublicUrl = async (url: string) => {
+  const filePath = url.split(`/${STORAGE_NAME}/`)?.[1];
+  await supabase.storage.from(STORAGE_NAME).remove([filePath]);
 };
