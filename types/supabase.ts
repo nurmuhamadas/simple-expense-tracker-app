@@ -39,6 +39,60 @@ export type Database = {
   };
   public: {
     Tables: {
+      transactions: {
+        Row: {
+          amount: number;
+          category: string | null;
+          created_at: string;
+          date: string;
+          description: string | null;
+          id: string;
+          image_url: string | null;
+          type: string;
+          user_id: string;
+          wallet_id: number | null;
+        };
+        Insert: {
+          amount: number;
+          category?: string | null;
+          created_at?: string;
+          date: string;
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          type: string;
+          user_id: string;
+          wallet_id?: number | null;
+        };
+        Update: {
+          amount?: number;
+          category?: string | null;
+          created_at?: string;
+          date?: string;
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          type?: string;
+          user_id?: string;
+          wallet_id?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "transactions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "transactions_wallet_id_fkey";
+            columns: ["wallet_id"];
+            isOneToOne: false;
+            referencedRelation: "wallets";
+            referencedColumns: ["id"];
+          }
+        ];
+      };
       users: {
         Row: {
           created_at: string;

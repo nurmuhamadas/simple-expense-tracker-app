@@ -1,26 +1,96 @@
 import Button from "@/components/button";
+import HomeCard from "@/components/home-card";
 import ScreenWrapper from "@/components/screen-wrapper";
+import TransactionList from "@/components/transaction-list";
 import Typo from "@/components/typo";
-import { colors } from "@/constants/theme";
-import { supabase } from "@/utils/supabase";
-import { StyleSheet, Text } from "react-native";
+import { colors, spacingX, spacingY } from "@/constants/theme";
+import { useAuth } from "@/context/auth-context";
+import { verticalScale } from "@/utils/styling";
+import { MagnifyingGlassIcon, PlusIcon } from "phosphor-react-native";
+import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 const HomeScreen = () => {
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-  };
+  const { user } = useAuth();
 
   return (
     <ScreenWrapper>
-      <Text>HomeScreen</Text>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <View style={{ gap: 4 }}>
+            <Typo size={16} color={colors.neutral400}>
+              Hello,
+            </Typo>
+            <Typo size={20} fontWeight={"500"}>
+              {user?.name}
+            </Typo>
+          </View>
+          <TouchableOpacity style={styles.searchIcon}>
+            <MagnifyingGlassIcon
+              size={verticalScale(22)}
+              color={colors.neutral200}
+              weight="bold"
+            />
+          </TouchableOpacity>
+        </View>
 
-      <Button onPress={() => handleLogout()}>
-        <Typo color={colors.black}>Logout</Typo>
-      </Button>
+        <ScrollView
+          contentContainerStyle={styles.scrollViewStyle}
+          showsVerticalScrollIndicator={false}
+        >
+          <View>
+            <HomeCard />
+          </View>
+
+          <TransactionList
+            data={[]}
+            title="Recent Transactions"
+            loading={false}
+            emptyListMessage="No transaction added."
+          />
+        </ScrollView>
+
+        <Button style={styles.floatingButton}>
+          <PlusIcon
+            size={verticalScale(24)}
+            color={colors.black}
+            weight="bold"
+          />
+        </Button>
+      </View>
     </ScreenWrapper>
   );
 };
 
 export default HomeScreen;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingHorizontal: spacingX._20,
+    marginTop: verticalScale(8),
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacingX._20,
+  },
+  searchIcon: {
+    backgroundColor: colors.neutral700,
+    padding: spacingX._10,
+    borderRadius: 50,
+  },
+  floatingButton: {
+    height: verticalScale(50),
+    width: verticalScale(50),
+    borderRadius: 50,
+    position: "absolute",
+    bottom: verticalScale(30),
+    right: verticalScale(30),
+  },
+  scrollViewStyle: {
+    marginTop: spacingY._10,
+    paddingBottom: verticalScale(100),
+    gap: spacingY._25,
+  },
+});

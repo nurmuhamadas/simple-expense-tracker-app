@@ -1,0 +1,89 @@
+import { expenseCategories } from "@/constants/data";
+import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { TransactionDataType } from "@/types/data";
+import { verticalScale } from "@/utils/styling";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import Animated, { FadeInDown } from "react-native-reanimated";
+import Typo from "./typo";
+
+interface TransactionItemProps {
+  item: TransactionDataType;
+  index: number;
+  onClick: () => void;
+}
+const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
+  let category =
+    expenseCategories[item.category as keyof typeof expenseCategories];
+
+  return (
+    <Animated.View entering={FadeInDown.delay(index * 50)}>
+      <TouchableOpacity style={styles.row} onPress={onClick}>
+        <View style={[styles.icon, { backgroundColor: category.bgColor }]}>
+          {category.icon && (
+            <category.icon
+              size={verticalScale(25)}
+              weight="fill"
+              color={colors.white}
+            />
+          )}
+        </View>
+
+        <View style={styles.categoryDes}>
+          <Typo size={17}>{category.label}</Typo>
+          <Typo
+            size={12}
+            color={colors.neutral400}
+            textProps={{ numberOfLines: 1 }}
+          >
+            {item.description}
+          </Typo>
+        </View>
+
+        <View style={styles.amountDate}>
+          <Typo
+            fontWeight={"500"}
+            color={item.type === "income" ? colors.green : colors.rose}
+          >
+            {item.type === "income" ? "+" : "-"} {item.amount}
+          </Typo>
+          <Typo size={13} color={colors.neutral400}>
+            {item.date}
+          </Typo>
+        </View>
+      </TouchableOpacity>
+    </Animated.View>
+  );
+};
+
+export default TransactionItem;
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacingX._12,
+    marginBottom: spacingY._12,
+
+    backgroundColor: colors.neutral800,
+    padding: spacingX._10,
+    paddingHorizontal: spacingY._10,
+    borderRadius: radius._17,
+  },
+  icon: {
+    height: verticalScale(44),
+    aspectRatio: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: radius._12,
+    borderCurve: "continuous",
+  },
+  categoryDes: {
+    flex: 1,
+    gap: 2.5,
+  },
+  amountDate: {
+    alignItems: "flex-end",
+    gap: 3,
+  },
+});
