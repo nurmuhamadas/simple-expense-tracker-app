@@ -6,10 +6,13 @@ import Typo from "@/components/typo";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
 import { verticalScale } from "@/utils/styling";
+import { useRouter } from "expo-router";
 import { MagnifyingGlassIcon, PlusIcon } from "phosphor-react-native";
 import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
 const HomeScreen = () => {
+  const router = useRouter();
+
   const { user } = useAuth();
 
   return (
@@ -49,7 +52,10 @@ const HomeScreen = () => {
           />
         </ScrollView>
 
-        <Button style={styles.floatingButton}>
+        <Button
+          style={styles.floatingButton}
+          onPress={() => router.push("/transaction-modal")}
+        >
           <PlusIcon
             size={verticalScale(24)}
             color={colors.black}

@@ -11,6 +11,10 @@ const ModalsLayout = () => {
         name="profile-modal"
         options={{ presentation: "modal", animation: "slide_from_bottom" }}
       />
+      <Stack.Screen
+        name="transaction-modal"
+        options={{ presentation: "modal", animation: "slide_from_bottom" }}
+      />
     </Stack>
   );
 };

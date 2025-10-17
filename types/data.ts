@@ -16,6 +16,16 @@ export type UpdateWalletDataType = Pick<
 export type TransactionDataType =
   Database["public"]["Tables"]["transactions"]["Row"];
 
+export type CreateTransactionDataType = Pick<
+  TransactionDataType,
+  "type" | "amount" | "category" | "description" | "image_url" | "wallet_id"
+> & {
+  date: Date;
+};
+
+export type UpdateTransactionDataType = Pick<TransactionDataType, "id"> &
+  CreateTransactionDataType;
+
 export type CategoryType = {
   label: string;
   value: string;
