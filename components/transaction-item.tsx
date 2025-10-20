@@ -1,6 +1,7 @@
 import { expenseCategories, incomeCategory } from "@/constants/data";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { CategoryType, TransactionDataType } from "@/types/data";
+import { formatDate } from "@/utils/date";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -49,7 +50,7 @@ const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
             {item.type === "income" ? "+" : "-"} ${item.amount}
           </Typo>
           <Typo size={13} color={colors.neutral400}>
-            {new Date(item.date).toLocaleDateString()}
+            {formatDate(item.date)}
           </Typo>
         </View>
       </TouchableOpacity>

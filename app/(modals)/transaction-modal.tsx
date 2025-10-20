@@ -27,6 +27,7 @@ import {
   updateTransaction,
 } from "@/services/transaction-service";
 import { deleteWallet, getAllWalletQuery } from "@/services/wallet-service";
+import { formatDate } from "@/utils/date";
 import { scale, verticalScale } from "@/utils/styling";
 import DateTimePicker, {
   DateTimePickerEvent,
@@ -288,7 +289,7 @@ const TransactionModal = () => {
                 style={styles.dateInput}
                 onPress={() => setShowDatePicker(true)}
               >
-                <Typo size={14}>{transaction.date.toLocaleDateString()}</Typo>
+                <Typo size={14}>{formatDate(transaction.date)}</Typo>
               </Pressable>
             )}
             {showDatePicker && (
