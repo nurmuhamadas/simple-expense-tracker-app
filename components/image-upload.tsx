@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { UploadSimpleIcon, XCircleIcon } from "phosphor-react-native";
 import { StyleSheet, TouchableOpacity, View, ViewStyle } from "react-native";
-import Typo from "./typo";
+import { Typo } from "./typo";
 
 interface ImageUploadProps {
   file?: { uri: string } | string | null;
@@ -15,7 +15,7 @@ interface ImageUploadProps {
   imageStyle?: ViewStyle;
   placeholder?: string;
 }
-const ImageUpload = ({
+export const ImageUpload = ({
   file = null,
   onSelect,
   onClear,
@@ -68,8 +68,6 @@ const ImageUpload = ({
     </View>
   );
 };
-
-export default ImageUpload;
 
 const styles = StyleSheet.create({
   container: {

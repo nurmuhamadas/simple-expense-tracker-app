@@ -186,4 +186,4 @@ export const getLastTransactionsQuery = async () =>
     .from("transactions")
     .select("*")
     .order("created_at", { ascending: false })
-    .limit(5);
+    .limit(10);

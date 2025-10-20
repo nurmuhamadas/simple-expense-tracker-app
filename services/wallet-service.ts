@@ -205,3 +205,9 @@ export const getAllWalletQuery = async () =>
     .from("wallets")
     .select("*")
     .order("created_at", { ascending: false });
+
+export const getWalletOptionsQuery = async () =>
+  await supabase
+    .from("wallets")
+    .select("id, name, amount")
+    .order("created_at", { ascending: false });

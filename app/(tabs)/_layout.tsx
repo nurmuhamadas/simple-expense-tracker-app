@@ -1,4 +1,4 @@
-import CustomTabs from "@/components/custom-tabs";
+import { CustomTabs } from "@/components/custom-tabs";
 import { Tabs } from "expo-router";
 
 const TabsLayout = () => {

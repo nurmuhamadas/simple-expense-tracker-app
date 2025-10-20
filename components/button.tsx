@@ -7,7 +7,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
-import Loading from "./loading";
+import { Loading } from "./loading";
 
 interface Props extends TouchableOpacityProps {
   style?: ViewStyle;
@@ -15,7 +15,12 @@ interface Props extends TouchableOpacityProps {
   loading?: boolean;
   children: React.ReactNode;
 }
-const Button = ({ children, style, loading = false, onPress }: Props) => {
+export const Button = ({
+  children,
+  style,
+  loading = false,
+  onPress,
+}: Props) => {
   if (loading) {
     return (
       <View style={[styles.button, style, { backgroundColor: "transparent" }]}>
@@ -29,8 +34,6 @@ const Button = ({ children, style, loading = false, onPress }: Props) => {
     </TouchableOpacity>
   );
 };
-
-export default Button;
 
 const styles = StyleSheet.create({
   button: {

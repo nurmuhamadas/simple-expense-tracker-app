@@ -1,6 +1,4 @@
-import Header from "@/components/header";
-import Loading from "@/components/loading";
-import ScreenWrapper from "@/components/screen-wrapper";
+import { Header, Loading, ScreenWrapper } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { scale, verticalScale } from "@/utils/styling";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";

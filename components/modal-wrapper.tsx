@@ -9,7 +9,7 @@ interface ModalWrapperProps {
   children: React.ReactNode;
   bg?: string;
 }
-const ModalWrapper = ({
+export const ModalWrapper = ({
   children,
   bg = colors.neutral800,
   style,
@@ -20,8 +20,6 @@ const ModalWrapper = ({
     </View>
   );
 };
-
-export default ModalWrapper;
 
 const styles = StyleSheet.create({
   container: {

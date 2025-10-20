@@ -15,7 +15,7 @@ interface InputProps extends TextInputProps {
   inputStyle?: TextStyle;
   inputRef?: React.RefObject<TextInput>;
 }
-const Input = (props: InputProps) => {
+export const Input = (props: InputProps) => {
   return (
     <View style={[styles.container, props.containerStyle]}>
       {props.icon}
@@ -28,8 +28,6 @@ const Input = (props: InputProps) => {
     </View>
   );
 };
-
-export default Input;
 
 const styles = StyleSheet.create({
   container: {

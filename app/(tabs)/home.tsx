@@ -1,12 +1,11 @@
-import Button from "@/components/button";
-import HomeCard from "@/components/home-card";
-import ScreenWrapper from "@/components/screen-wrapper";
-import TransactionList from "@/components/transaction-list";
-import Typo from "@/components/typo";
+import { FloatingButton, ScreenWrapper, Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
-import useFetchData from "@/hooks/use-fetch-data";
-import { getLastTransactionsQuery } from "@/services/transaction-service";
+import {
+  HomeCard,
+  TransactionList,
+  useRecentTransactions,
+} from "@/features/transactions";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { MagnifyingGlassIcon, PlusIcon } from "phosphor-react-native";
@@ -17,7 +16,7 @@ const HomeScreen = () => {
 
   const { user } = useAuth();
 
-  const { loading, data } = useFetchData(getLastTransactionsQuery);
+  const { loading, data } = useRecentTransactions();
 
   return (
     <ScreenWrapper>
@@ -44,9 +43,7 @@ const HomeScreen = () => {
           contentContainerStyle={styles.scrollViewStyle}
           showsVerticalScrollIndicator={false}
         >
-          <View>
-            <HomeCard />
-          </View>
+          <HomeCard />
 
           <TransactionList
             data={data}
@@ -56,16 +53,10 @@ const HomeScreen = () => {
           />
         </ScrollView>
 
-        <Button
-          style={styles.floatingButton}
+        <FloatingButton
+          icon={PlusIcon}
           onPress={() => router.push("/transaction-modal")}
-        >
-          <PlusIcon
-            size={verticalScale(24)}
-            color={colors.black}
-            weight="bold"
-          />
-        </Button>
+        />
       </View>
     </ScreenWrapper>
   );
@@ -84,19 +75,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     gap: spacingX._20,
+    paddingBottom: spacingY._10,
   },
   searchIcon: {
     backgroundColor: colors.neutral700,
     padding: spacingX._10,
     borderRadius: 50,
-  },
-  floatingButton: {
-    height: verticalScale(50),
-    width: verticalScale(50),
-    borderRadius: 50,
-    position: "absolute",
-    bottom: verticalScale(30),
-    right: verticalScale(30),
   },
   scrollViewStyle: {
     marginTop: spacingY._10,

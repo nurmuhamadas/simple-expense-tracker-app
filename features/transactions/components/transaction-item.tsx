@@ -1,3 +1,4 @@
+import { Typo } from "@/components";
 import { expenseCategories, incomeCategory } from "@/constants/data";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { CategoryType, TransactionDataType } from "@/types/data";
@@ -5,14 +6,17 @@ import { formatDate } from "@/utils/date";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import Typo from "./typo";
 
 interface TransactionItemProps {
   item: TransactionDataType;
   index: number;
   onClick: (item: TransactionDataType) => void;
 }
-const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
+export const TransactionItem = ({
+  item,
+  index,
+  onClick,
+}: TransactionItemProps) => {
   let category: CategoryType =
     item.type === "income"
       ? incomeCategory
@@ -57,8 +61,6 @@ const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
     </Animated.View>
   );
 };
-
-export default TransactionItem;
 
 const styles = StyleSheet.create({
   row: {

@@ -1,13 +1,11 @@
+import { Loading, Typo } from "@/components";
 import { colors, spacingY } from "@/constants/theme";
 import { TransactionDataType } from "@/types/data";
 import { verticalScale } from "@/utils/styling";
-import { StyleSheet, View } from "react-native";
-import Typo from "./typo";
-
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
-import Loading from "./loading";
-import TransactionItem from "./transaction-item";
+import { StyleSheet, View } from "react-native";
+import { TransactionItem } from "./transaction-item";
 
 interface TransactionListProps {
   data: TransactionDataType[];
@@ -15,7 +13,7 @@ interface TransactionListProps {
   loading?: boolean;
   emptyListMessage?: string;
 }
-const TransactionList = ({
+export const TransactionList = ({
   data = [],
   title,
   loading,
@@ -65,8 +63,6 @@ const TransactionList = ({
     </View>
   );
 };
-
-export default TransactionList;
 
 const styles = StyleSheet.create({
   container: {

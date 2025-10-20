@@ -1,13 +1,10 @@
-import Header from "@/components/header";
-import ScreenWrapper from "@/components/screen-wrapper";
-import Typo from "@/components/typo";
+import { Header, ScreenWrapper, Typo } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
-import { getProfileImage } from "@/services/image-service";
-import { accountOptionType } from "@/types";
+import { ProfileAvatar } from "@/features/profiles";
+import { commonStyles } from "@/styles/common.styles";
 import { verticalScale } from "@/utils/styling";
 import { supabase } from "@/utils/supabase";
-import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import {
   CaretRightIcon,
@@ -76,14 +73,14 @@ const ProfileScreen = () => {
     ]);
   };
 
-  const handlePress = async (item: accountOptionType) => {
+  const handlePress = async (item: AccountOptionType) => {
     if (item.title === "Logout") {
       showLogoutAlert();
       return;
     }
 
     if (item.routeName) {
-      router.push(item.routeName);
+      router.push(item.routeName as any);
     }
   };
 
@@ -93,14 +90,8 @@ const ProfileScreen = () => {
         <Header title="Profile" style={{ marginVertical: spacingY._10 }} />
 
         <View style={styles.userInfo}>
-          <View>
-            <Image
-              source={getProfileImage(user?.image_url)}
-              style={styles.avatar}
-              contentFit="cover"
-              transition={100}
-            />
-          </View>
+          <ProfileAvatar imageSrc={user?.image_url || undefined} />
+
           <View style={styles.nameContainer}>
             <Typo
               size={24}
@@ -129,7 +120,7 @@ const ProfileScreen = () => {
                 style={styles.listItem}
               >
                 <TouchableOpacity
-                  style={styles.flexRow}
+                  style={commonStyles.flexRow}
                   onPress={() => handlePress(item)}
                 >
                   <View
@@ -172,29 +163,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacingY._15,
   },
-  avatarContainer: {
-    position: "relative",
-    alignSelf: "center",
-  },
-  avatar: {
-    alignSelf: "center",
-    backgroundColor: colors.neutral300,
-    height: verticalScale(135),
-    width: verticalScale(135),
-    borderRadius: 200,
-  },
-  editIcon: {
-    position: "absolute",
-    bottom: 5,
-    right: 8,
-    backgroundColor: colors.neutral100,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 4,
-    padding: 5,
-  },
   nameContainer: {
     gap: verticalScale(4),
     alignItems: "center",
@@ -213,10 +181,5 @@ const styles = StyleSheet.create({
   },
   accountOptions: {
     marginTop: spacingY._35,
-  },
-  flexRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacingX._10,
   },
 });

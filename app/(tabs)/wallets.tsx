@@ -1,10 +1,7 @@
-import Loading from "@/components/loading";
-import ScreenWrapper from "@/components/screen-wrapper";
-import Typo from "@/components/typo";
-import WalletListItem from "@/components/wallet-list-item";
+import { Loading, ScreenWrapper, Typo } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
-import useFetchData from "@/hooks/use-fetch-data";
-import { getAllWalletQuery } from "@/services/wallet-service";
+import { WalletListItem, useGetWallets } from "@/features/wallets";
+import { commonStyles } from "@/styles/common.styles";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { PlusCircleIcon } from "phosphor-react-native";
@@ -13,7 +10,7 @@ import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
 const WalletsScreen = () => {
   const router = useRouter();
 
-  const { loading, data } = useFetchData(getAllWalletQuery);
+  const { loading, data } = useGetWallets();
 
   const getTotalBalance = () => {
     return data.map((wallet) => wallet.amount).reduce((a, b) => a + b, 0);
@@ -34,7 +31,9 @@ const WalletsScreen = () => {
         </View>
 
         <View style={styles.wallets}>
-          <View style={styles.flewRow}>
+          <View
+            style={[commonStyles.flexRow, { justifyContent: "space-between" }]}
+          >
             <Typo size={20} fontWeight={"500"}>
               My Wallets
             </Typo>
@@ -77,17 +76,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  flewRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: spacingY._10,
-  },
   wallets: {
     flex: 1,
     backgroundColor: colors.neutral900,
     borderTopRightRadius: radius._30,
     borderTopLeftRadius: radius._30,
+    borderCurve: "continuous",
     padding: spacingX._20,
     paddingTop: spacingY._25,
   },

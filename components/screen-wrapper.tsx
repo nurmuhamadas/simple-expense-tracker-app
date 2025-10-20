@@ -8,7 +8,7 @@ interface Props {
   style?: ViewStyle;
   children: React.ReactNode;
 }
-const ScreenWrapper = ({ children, style }: Props) => {
+export const ScreenWrapper = ({ children, style }: Props) => {
   const paddingTop = Platform.OS === "ios" ? 0.06 * height : 12;
 
   return (
@@ -24,5 +24,3 @@ const ScreenWrapper = ({ children, style }: Props) => {
     </View>
   );
 };
-
-export default ScreenWrapper;

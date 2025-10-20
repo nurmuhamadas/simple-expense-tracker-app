@@ -1,6 +1,6 @@
+import { Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
-import useFetchData from "@/hooks/use-fetch-data";
-import { getAllWalletQuery } from "@/services/wallet-service";
+import { useGetWalletTotals } from "@/features/wallets";
 import { scale, verticalScale } from "@/utils/styling";
 import { ImageBackground } from "expo-image";
 import {
@@ -9,29 +9,13 @@ import {
   DotsThreeOutlineIcon,
 } from "phosphor-react-native";
 import { StyleSheet, View } from "react-native";
-import Typo from "./typo";
 
-const HomeCard = () => {
-  const { loading, data } = useFetchData(getAllWalletQuery);
-
-  const getTotals = () => {
-    return data.reduce(
-      (a, b) => ({
-        balance: a.balance + b.amount,
-        expense: a.expense + b.total_expense,
-        income: a.income + b.total_income,
-      }),
-      {
-        balance: 0,
-        expense: 0,
-        income: 0,
-      }
-    );
-  };
+export const HomeCard = () => {
+  const { loading, data: totals } = useGetWalletTotals();
 
   return (
     <ImageBackground
-      source={require("../assets/images/card.png")}
+      source={require("../../../assets/images/card.png")}
       contentFit="contain"
       style={styles.bgImage}
     >
@@ -48,7 +32,7 @@ const HomeCard = () => {
             />
           </View>
           <Typo color={colors.black} size={30} fontWeight={"bold"}>
-            ${loading ? "--.--" : getTotals().balance.toFixed(2)}
+            ${loading ? "--.--" : totals.balance.toFixed(2)}
           </Typo>
         </View>
 
@@ -69,7 +53,7 @@ const HomeCard = () => {
 
             <View style={{ alignSelf: "center" }}>
               <Typo size={17} color={colors.green} fontWeight={"600"}>
-                ${loading ? "--.--" : getTotals().income.toFixed(2)}
+                ${loading ? "--.--" : totals.income.toFixed(2)}
               </Typo>
             </View>
           </View>
@@ -89,7 +73,7 @@ const HomeCard = () => {
 
             <View style={{ alignSelf: "center" }}>
               <Typo size={17} color={colors.rose} fontWeight={"600"}>
-                ${loading ? "--.--" : getTotals().expense.toFixed(2)}
+                ${loading ? "--.--" : totals.expense.toFixed(2)}
               </Typo>
             </View>
           </View>

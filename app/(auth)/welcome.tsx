@@ -1,6 +1,4 @@
-import Button from "@/components/button";
-import ScreenWrapper from "@/components/screen-wrapper";
-import Typo from "@/components/typo";
+import { Button, ScreenWrapper, Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";

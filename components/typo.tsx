@@ -10,7 +10,7 @@ interface Props {
   style?: TextStyle;
   textProps?: TextProps;
 }
-const Typo = ({
+export const Typo = ({
   children,
   color = colors.text,
   fontWeight = "400",
@@ -32,5 +32,3 @@ const Typo = ({
   }
   return <Text>Typo</Text>;
 };
-
-export default Typo;

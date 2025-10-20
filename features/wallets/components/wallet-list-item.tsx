@@ -1,3 +1,4 @@
+import { Typo } from "@/components";
 import { colors, radius, spacingX } from "@/constants/theme";
 import { WalletDataType } from "@/types/data";
 import { verticalScale } from "@/utils/styling";
@@ -6,14 +7,17 @@ import { Router } from "expo-router";
 import { CaretRightIcon } from "phosphor-react-native";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import Typo from "./typo";
 
 interface WalletListItemProps {
   item: WalletDataType;
   index: number;
   router: Router;
 }
-const WalletListItem = ({ index, item, router }: WalletListItemProps) => {
+export const WalletListItem = ({
+  index,
+  item,
+  router,
+}: WalletListItemProps) => {
   const openWallet = () => {
     router.push({
       pathname: "/wallets-modal",
@@ -48,8 +52,6 @@ const WalletListItem = ({ index, item, router }: WalletListItemProps) => {
     </Animated.View>
   );
 };
-
-export default WalletListItem;
 
 const styles = StyleSheet.create({
   container: {

@@ -8,7 +8,7 @@ interface BackButtonProps {
   style?: ViewStyle;
   iconSize?: number;
 }
-const BackButton = ({ style, iconSize = 24 }: BackButtonProps) => {
+export const BackButton = ({ style, iconSize = 24 }: BackButtonProps) => {
   const router = useRouter();
 
   return (
@@ -21,8 +21,6 @@ const BackButton = ({ style, iconSize = 24 }: BackButtonProps) => {
     </TouchableOpacity>
   );
 };
-
-export default BackButton;
 
 const styles = StyleSheet.create({
   button: {

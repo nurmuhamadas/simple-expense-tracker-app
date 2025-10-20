@@ -10,7 +10,11 @@ import {
 import { JSX } from "react";
 import { Platform, StyleSheet, TouchableOpacity, View } from "react-native";
 
-const CustomTabs = ({ state, descriptors, navigation }: BottomTabBarProps) => {
+export const CustomTabs = ({
+  state,
+  descriptors,
+  navigation,
+}: BottomTabBarProps) => {
   const tabBarIcons: Record<string, (focused: boolean) => JSX.Element> = {
     home: (focused: boolean) => (
       <HouseIcon
@@ -85,8 +89,6 @@ const CustomTabs = ({ state, descriptors, navigation }: BottomTabBarProps) => {
     </View>
   );
 };
-
-export default CustomTabs;
 
 const styles = StyleSheet.create({
   tabBarContainer: {

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { StyleSheet, View, ViewStyle } from "react-native";
-import Typo from "./typo";
+import { Typo } from "./typo";
 
 interface HeaderProps {
   title?: string;
@@ -8,7 +8,7 @@ interface HeaderProps {
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
 }
-const Header = ({ leftIcon, rightIcon, style, title }: HeaderProps) => {
+export const Header = ({ leftIcon, rightIcon, style, title }: HeaderProps) => {
   return (
     <View style={[styles.container, style]}>
       {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
@@ -24,12 +24,10 @@ const Header = ({ leftIcon, rightIcon, style, title }: HeaderProps) => {
           {title}
         </Typo>
       )}
-      {rightIcon && <View style={styles.rightIcon}>{rightIcon}</View>}
+      {rightIcon && <View>{rightIcon}</View>}
     </View>
   );
 };
-
-export default Header;
 
 const styles = StyleSheet.create({
   container: {
@@ -40,5 +38,4 @@ const styles = StyleSheet.create({
   leftIcon: {
     alignSelf: "flex-start",
   },
-  rightIcon: {},
 });
