@@ -167,6 +167,20 @@ const checkTransactionOwnerAndReturn = async (
   }
 };
 
+export const fetchWeeklyTransactions = async () => {
+  try {
+    const today = new Date();
+    await supabase
+      .from("transactions")
+      .select("*")
+      .gte("created_at", today.toISOString())
+      .lte("created_at", new Date(today.getDate() - 7))
+      .order("created_at", { ascending: false });
+  } catch (error) {
+    console.log("Error getting transactions", error);
+  }
+};
+
 export const getLastTransactionsQuery = async () =>
   await supabase
     .from("transactions")
