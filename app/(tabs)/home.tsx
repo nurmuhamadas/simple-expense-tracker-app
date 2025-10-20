@@ -5,6 +5,8 @@ import TransactionList from "@/components/transaction-list";
 import Typo from "@/components/typo";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { useAuth } from "@/context/auth-context";
+import useFetchData from "@/hooks/use-fetch-data";
+import { getLastTransactionsQuery } from "@/services/transaction-service";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { MagnifyingGlassIcon, PlusIcon } from "phosphor-react-native";
@@ -14,6 +16,8 @@ const HomeScreen = () => {
   const router = useRouter();
 
   const { user } = useAuth();
+
+  const { loading, data } = useFetchData(getLastTransactionsQuery);
 
   return (
     <ScreenWrapper>
@@ -45,9 +49,9 @@ const HomeScreen = () => {
           </View>
 
           <TransactionList
-            data={[]}
+            data={data}
             title="Recent Transactions"
-            loading={false}
+            loading={loading}
             emptyListMessage="No transaction added."
           />
         </ScrollView>

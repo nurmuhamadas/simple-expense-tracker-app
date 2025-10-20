@@ -158,3 +158,10 @@ const checkTransactionOwnerAndReturn = async (
     return SERVER_ERROR_RESPONSE;
   }
 };
+
+export const getLastTransactionsQuery = async () =>
+  await supabase
+    .from("transactions")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(5);

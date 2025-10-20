@@ -1,6 +1,6 @@
-import { expenseCategories } from "@/constants/data";
+import { expenseCategories, incomeCategory } from "@/constants/data";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
-import { TransactionDataType } from "@/types/data";
+import { CategoryType, TransactionDataType } from "@/types/data";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -12,8 +12,10 @@ interface TransactionItemProps {
   onClick: () => void;
 }
 const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
-  let category =
-    expenseCategories[item.category as keyof typeof expenseCategories];
+  let category: CategoryType =
+    item.type === "income"
+      ? incomeCategory
+      : expenseCategories[item.category as keyof typeof expenseCategories];
 
   return (
     <Animated.View entering={FadeInDown.delay(index * 50)}>
@@ -29,7 +31,7 @@ const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
         </View>
 
         <View style={styles.categoryDes}>
-          <Typo size={17}>{category.label}</Typo>
+          <Typo size={16}>{category.label}</Typo>
           <Typo
             size={12}
             color={colors.neutral400}
@@ -42,12 +44,12 @@ const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
         <View style={styles.amountDate}>
           <Typo
             fontWeight={"500"}
-            color={item.type === "income" ? colors.green : colors.rose}
+            color={item.type === "income" ? colors.primary : colors.rose}
           >
-            {item.type === "income" ? "+" : "-"} {item.amount}
+            {item.type === "income" ? "+" : "-"} ${item.amount}
           </Typo>
           <Typo size={13} color={colors.neutral400}>
-            {item.date}
+            {new Date(item.date).toLocaleDateString()}
           </Typo>
         </View>
       </TouchableOpacity>
