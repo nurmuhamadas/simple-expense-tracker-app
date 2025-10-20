@@ -9,7 +9,7 @@ import Typo from "./typo";
 interface TransactionItemProps {
   item: TransactionDataType;
   index: number;
-  onClick: () => void;
+  onClick: (item: TransactionDataType) => void;
 }
 const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
   let category: CategoryType =
@@ -19,7 +19,7 @@ const TransactionItem = ({ item, index, onClick }: TransactionItemProps) => {
 
   return (
     <Animated.View entering={FadeInDown.delay(index * 50)}>
-      <TouchableOpacity style={styles.row} onPress={onClick}>
+      <TouchableOpacity style={styles.row} onPress={() => onClick(item)}>
         <View style={[styles.icon, { backgroundColor: category.bgColor }]}>
           {category.icon && (
             <category.icon

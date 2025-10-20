@@ -76,13 +76,21 @@ export const updateTransaction = async (
       return currentTransaction;
     }
 
-    await updateWalletForNewTransaction(data.wallet_id, data.amount, data.type);
+    const shouldRevertOriginalWallet =
+      currentTransaction.data.amount !== data.amount ||
+      currentTransaction.data.type !== data.type ||
+      currentTransaction.data.wallet_id !== data.wallet_id;
 
-    if (currentTransaction.data.wallet_id !== data.wallet_id) {
+    if (shouldRevertOriginalWallet) {
       await updateWalletForNewTransaction(
         currentTransaction.data.wallet_id,
-        -data.amount,
+        -currentTransaction.data.amount,
         currentTransaction.data.type
+      );
+      await updateWalletForNewTransaction(
+        data.wallet_id,
+        data.amount,
+        data.type
       );
     }
 

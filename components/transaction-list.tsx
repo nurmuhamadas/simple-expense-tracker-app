@@ -5,6 +5,7 @@ import { StyleSheet, View } from "react-native";
 import Typo from "./typo";
 
 import { FlashList } from "@shopify/flash-list";
+import { useRouter } from "expo-router";
 import Loading from "./loading";
 import TransactionItem from "./transaction-item";
 
@@ -20,7 +21,14 @@ const TransactionList = ({
   loading,
   emptyListMessage,
 }: TransactionListProps) => {
-  const handleClick = () => {};
+  const router = useRouter();
+
+  const handleClick = (item: TransactionDataType) => {
+    router.push({
+      pathname: "/transaction-modal",
+      params: { ...item },
+    });
+  };
 
   return (
     <View style={styles.container}>

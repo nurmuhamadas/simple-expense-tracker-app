@@ -5,7 +5,7 @@ import ModalWrapper from "@/components/modal-wrapper";
 import Typo from "@/components/typo";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { CreateTransactionDataType } from "@/types/data";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Alert,
   Platform,
@@ -37,13 +37,19 @@ import { TrashIcon } from "phosphor-react-native";
 const TransactionModal = () => {
   const router = useRouter();
   const oldTransaction = useLocalSearchParams<{
-    name?: string;
+    amount: string;
+    category?: string;
+    created_at: string;
+    date: string;
+    description?: string;
+    id: string;
     image_url?: string;
-    id?: string;
+    type: string;
+    user_id: string;
+    wallet_id: string;
   }>();
 
-  const isUpdate =
-    !!oldTransaction.id && !!oldTransaction.name && !!oldTransaction.image_url;
+  const isUpdate = !!oldTransaction.id;
 
   const [transaction, setTransaction] = useState<CreateTransactionDataType>({
     amount: 0,
@@ -175,11 +181,20 @@ const TransactionModal = () => {
     );
   };
 
-  // useEffect(() => {
-  //   if (isUpdate) {
-  //     setTransaction({ name: oldTransaction.name!, image_url: oldTransaction.image_url! });
-  //   }
-  // }, [isUpdate, oldTransaction.name, oldTransaction.image_url]);
+  useEffect(() => {
+    if (isUpdate) {
+      setTransaction({
+        ...oldTransaction,
+        date: new Date(oldTransaction.date),
+        amount: Number(oldTransaction.amount),
+        category: oldTransaction.category || null,
+        description: oldTransaction.description || null,
+        image_url: oldTransaction.image_url || null,
+        wallet_id: Number(oldTransaction.wallet_id),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isUpdate, JSON.stringify(oldTransaction)]);
 
   // TODO: Refactor form item to separate component
   // TODO: create validation form service also for wallet
