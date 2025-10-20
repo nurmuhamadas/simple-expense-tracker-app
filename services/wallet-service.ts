@@ -143,6 +143,63 @@ const checkWalletOwnerAndReturn = async (
   }
 };
 
+export const updateWalletForNewTransaction = async (
+  walletId: number,
+  amount: number,
+  type: string
+): Promise<Response<WalletDataType>> => {
+  try {
+    const currentWallet = await checkWalletOwnerAndReturn(walletId);
+
+    if (!currentWallet.success) {
+      return currentWallet;
+    }
+
+    let currentBalance = currentWallet.data.amount;
+    let currentIncome = currentWallet.data.total_income;
+    let currentExpense = currentWallet.data.total_expense;
+
+    if (type === "expense") {
+      if (currentBalance < amount) {
+        return getErrorResponse("Insufficient balance");
+      }
+
+      currentBalance -= amount;
+      currentExpense += amount;
+    } else {
+      currentBalance += amount;
+      currentIncome += amount;
+    }
+
+    const { error } = await supabase
+      .from("wallets")
+      .update({
+        amount: currentBalance,
+        total_income: currentIncome,
+        total_expense: currentExpense,
+      })
+      .eq("id", walletId);
+
+    if (error) {
+      console.log("Error updating wallet for transaction", error);
+      return getErrorResponse(error.message);
+    }
+
+    return getSuccessResponse(
+      {
+        ...currentWallet.data,
+        amount: currentBalance,
+        total_income: currentIncome,
+        total_expense: currentExpense,
+      },
+      "Wallet updated successfully"
+    );
+  } catch (error) {
+    console.log("Error updating wallet for transaction", error);
+    return SERVER_ERROR_RESPONSE;
+  }
+};
+
 export const getAllWalletQuery = async () =>
   await supabase
     .from("wallets")

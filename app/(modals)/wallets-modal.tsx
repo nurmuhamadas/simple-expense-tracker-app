@@ -29,7 +29,7 @@ const WalletsModal = () => {
     id?: string;
   }>();
 
-  const isUpdate = !!oldData.id && !!oldData.name && !!oldData.image_url;
+  const isUpdate = !!oldData.id;
 
   const [wallet, setWallet] = useState<CreateWalletDataType>({
     name: "",
@@ -42,19 +42,18 @@ const WalletsModal = () => {
     image_url,
     name,
   }: CreateWalletDataType) => {
-    if (isUpdate || !name || !image_url) return;
+    if (!name.trim() || !image_url) return "Please fill in all the fields";
 
     const imageRes = await uploadImage(image_url, STORAGE_FOLDERS.wallets);
 
     if (!imageRes.success) {
-      Alert.alert("Create Wallet", imageRes.message);
-      return;
+      return imageRes.message;
     }
 
     const res = await createWallet({ name, image_url: imageRes.data });
 
     if (!res.success) {
-      Alert.alert("Create Wallet", res.message);
+      return res.message;
     }
   };
 
@@ -63,15 +62,14 @@ const WalletsModal = () => {
     image_url,
     name,
   }: UpdateWalletDataType) => {
-    if (!isUpdate || !name || !image_url) return;
+    if (!name.trim() || !image_url) return "Please fill in all the fields";
 
     let newImageUrl = oldData.image_url!;
     if (oldData.image_url !== image_url) {
       const imageRes = await uploadImage(image_url, STORAGE_FOLDERS.wallets);
 
       if (!imageRes.success) {
-        Alert.alert("Update Wallet", imageRes.message);
-        return;
+        return imageRes.message;
       }
 
       newImageUrl = imageRes.data;
@@ -80,27 +78,33 @@ const WalletsModal = () => {
     const res = await updateWallet({ id, name, image_url: newImageUrl });
 
     if (!res.success) {
-      Alert.alert("Update Wallet", res.message);
+      return res.message;
     }
   };
 
   const handleSubmit = async () => {
     const { name, image_url } = wallet;
 
-    if (!name.trim() || !image_url) {
-      Alert.alert("Create Wallet", "Please fill in all the fields");
-      return;
-    }
-
     setIsLoading(true);
 
+    let error: string | undefined = undefined;
+
     if (isUpdate) {
-      await handleUpdateWallet({ id: Number(oldData.id!), name, image_url });
+      error = await handleUpdateWallet({
+        id: Number(oldData.id!),
+        name,
+        image_url,
+      });
     } else {
-      await handleCreateWallet({ name, image_url });
+      error = await handleCreateWallet({ name, image_url });
     }
 
-    router.back();
+    if (error) {
+      Alert.alert(isUpdate ? "Update Wallet" : "Create Wallet", error);
+    } else {
+      router.back();
+    }
+
     setIsLoading(false);
   };
 

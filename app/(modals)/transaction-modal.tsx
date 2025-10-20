@@ -4,10 +4,7 @@ import Header from "@/components/header";
 import ModalWrapper from "@/components/modal-wrapper";
 import Typo from "@/components/typo";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
-import {
-  CreateTransactionDataType,
-  UpdateTransactionDataType,
-} from "@/types/data";
+import { CreateTransactionDataType } from "@/types/data";
 import { useState } from "react";
 import {
   Alert,
@@ -22,7 +19,13 @@ import { Dropdown } from "react-native-element-dropdown";
 import ImageUpload from "@/components/image-upload";
 import Input from "@/components/input";
 import { expenseCategories, transactionTypes } from "@/constants/data";
+import { STORAGE_FOLDERS } from "@/constants/supabase";
 import useFetchData from "@/hooks/use-fetch-data";
+import { uploadImage } from "@/services/image-service";
+import {
+  createTransaction,
+  updateTransaction,
+} from "@/services/transaction-service";
 import { deleteWallet, getAllWalletQuery } from "@/services/wallet-service";
 import { scale, verticalScale } from "@/utils/styling";
 import DateTimePicker, {
@@ -67,26 +70,75 @@ const TransactionModal = () => {
     setShowDatePicker(false);
   };
 
-  const handleCreateTransaction = async (data: CreateTransactionDataType) => {
-    console.log(data);
-  };
+  const validateFields = (data: CreateTransactionDataType) => {
+    if (
+      !data.amount ||
+      !data.date ||
+      !data.description ||
+      !data.type ||
+      (data.type === "expense" && !data.category) ||
+      !data.wallet_id
+    ) {
+      return "Please fill in all the fields";
+    }
 
-  const handleUpdateTransaction = async (data: UpdateTransactionDataType) => {
-    console.log(data);
+    if (data.amount < 0) {
+      return "Amount cannot be negative";
+    }
   };
 
   const handleSubmit = async () => {
-    // Validate input
+    if (isLoading) return;
 
     setIsLoading(true);
 
-    if (isUpdate) {
-      await handleUpdateTransaction({ ...transaction, id: oldTransaction.id! });
-    } else {
-      await handleCreateTransaction({ ...transaction });
+    let error = validateFields(transaction);
+
+    let imageUrl: string | undefined;
+
+    if (transaction.image_url) {
+      const imgRes = await uploadImage(
+        transaction.image_url,
+        STORAGE_FOLDERS.transactions
+      );
+
+      if (!imgRes.success) {
+        return imgRes.message;
+      }
+
+      imageUrl = imgRes.data;
     }
 
-    router.back();
+    if (isUpdate) {
+      const res = await updateTransaction({
+        ...transaction,
+        id: oldTransaction.id!,
+        image_url: imageUrl ?? null,
+      });
+
+      if (!res.success) {
+        error = res.message;
+      }
+    } else {
+      const res = await createTransaction({
+        ...transaction,
+        image_url: imageUrl ?? null,
+      });
+
+      if (!res.success) {
+        error = res.message;
+      }
+    }
+
+    if (error) {
+      Alert.alert(
+        isUpdate ? "Update Transaction" : "Create Transaction",
+        error
+      );
+    } else {
+      router.back();
+    }
+
     setIsLoading(false);
   };
 

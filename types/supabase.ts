@@ -50,7 +50,7 @@ export type Database = {
           image_url: string | null;
           type: string;
           user_id: string;
-          wallet_id: number | null;
+          wallet_id: number;
         };
         Insert: {
           amount: number;
@@ -62,7 +62,7 @@ export type Database = {
           image_url?: string | null;
           type: string;
           user_id: string;
-          wallet_id?: number | null;
+          wallet_id: number;
         };
         Update: {
           amount?: number;
@@ -74,7 +74,7 @@ export type Database = {
           image_url?: string | null;
           type?: string;
           user_id?: string;
-          wallet_id?: number | null;
+          wallet_id?: number;
         };
         Relationships: [
           {
