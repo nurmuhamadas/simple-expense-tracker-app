@@ -1,6 +1,6 @@
 import { FloatingButton, ScreenWrapper, Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
-import { useAuth } from "@/context/auth-context";
+import { useAuth } from "@/features/auth/context/auth-context";
 import {
   HomeCard,
   TransactionList,

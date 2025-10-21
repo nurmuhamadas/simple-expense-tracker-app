@@ -2,7 +2,7 @@ import { spacingY } from "@/constants/theme";
 import { verticalScale } from "@/utils/styling";
 import { KeyboardTypeOptions, View, ViewStyle } from "react-native";
 import { Input } from "../input";
-import FormLabel from "./form-label";
+import { FormLabel } from "./form-label";
 
 interface FormInputProps {
   containerStyle?: ViewStyle;

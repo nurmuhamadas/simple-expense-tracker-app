@@ -85,7 +85,7 @@ const ProfileScreen = () => {
         <Header title="Profile" style={{ marginVertical: spacingY._10 }} />
 
         <View style={styles.userInfo}>
-          <ProfileAvatar imageSrc={user?.image_url || undefined} />
+          <ProfileAvatar imageSrc={user?.imageUrl || undefined} />
 
           <View style={styles.nameContainer}>
             <Typo

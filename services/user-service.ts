@@ -1,16 +1,15 @@
-import { ServiceResponse, SuccessResponse } from "@/types/common";
+import { ServiceResponse } from "@/types/common";
 import {
   CreateUserDataType,
   UpdateUserDataType,
   UserDataType,
 } from "@/types/data";
 import { ClientError, ServerError } from "@/utils/error";
-import { getSuccessResponse } from "@/utils/services";
 import { supabase } from "@/utils/supabase";
 
 export const createUserService = async (
   data: CreateUserDataType
-): Promise<ServiceResponse<UserDataType>> => {
+): ServiceResponse<UserDataType> => {
   const { data: user, error } = await supabase
     .from("users")
     .insert(data)
@@ -24,7 +23,7 @@ export const createUserService = async (
 
 export const getUserService = async (
   userId: string
-): Promise<ServiceResponse<UserDataType>> => {
+): ServiceResponse<UserDataType> => {
   const { data, error } = await supabase
     .from("users")
     .select("*")
@@ -41,13 +40,15 @@ export const getUserService = async (
 export const updateUserService = async (
   userId: string,
   updatedData: Partial<UpdateUserDataType>
-): Promise<SuccessResponse<null>> => {
+): ServiceResponse<UserDataType> => {
   const { data, error } = await supabase
     .from("users")
     .update(updatedData)
-    .eq("id", userId);
+    .eq("id", userId)
+    .select()
+    .single();
 
   if (error) throw new ClientError(error.message);
 
-  return getSuccessResponse(data, "User updated successfully");
+  return data;
 };

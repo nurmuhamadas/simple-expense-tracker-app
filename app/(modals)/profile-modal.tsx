@@ -5,14 +5,14 @@ import {
   Header,
   ModalWrapper,
 } from "@/components";
-import { STORAGE_FOLDERS } from "@/constants/supabase";
 import { colors, spacingY } from "@/constants/theme";
-import { useAuth } from "@/context/auth-context";
-import { ProfileAvatar } from "@/features/profiles";
-import { uploadImage } from "@/services/image-service";
-import { updateUser } from "@/services/user-service";
+import { useAuth } from "@/features/auth/context/auth-context";
+import {
+  ProfileAvatar,
+  updateUserAction,
+  UpdateUserEntityType,
+} from "@/features/profiles";
 import { commonStyles } from "@/styles/common.styles";
-import { UpdateUserDataType } from "@/types/data";
 import { verticalScale } from "@/utils/styling";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
@@ -29,11 +29,10 @@ import {
 const ProfileModal = () => {
   const router = useRouter();
 
-  const { user, updateUserData } = useAuth();
+  const { user, updateUser } = useAuth();
 
-  const [userData, setUserData] = useState<UpdateUserDataType>({
+  const [userData, setUserData] = useState<UpdateUserEntityType>({
     name: "",
-    image_url: "",
   });
 
   const pickImage = async () => {
@@ -45,36 +44,17 @@ const ProfileModal = () => {
     });
 
     if (!result.canceled) {
-      setUserData({ ...userData, image_url: result.assets[0].uri });
+      setUserData({ ...userData, imageUri: result.assets[0].uri });
     }
   };
 
   const handleSubmit = async () => {
-    const { name, image_url } = userData;
+    const response = await updateUserAction(userData);
 
-    if (!name.trim()) {
-      Alert.alert("Update Profile", "Please fill in all the fields");
-      return;
-    }
-
-    let newImageUrl: string | undefined;
-    if (image_url) {
-      const imageRes = await uploadImage(image_url, STORAGE_FOLDERS.profile);
-
-      if (!imageRes.success) {
-        Alert.alert("Update Profile", imageRes.message);
-        return;
-      } else {
-        newImageUrl = imageRes.data;
-      }
-    }
-
-    const res = await updateUser({ name, image_url: newImageUrl });
-
-    if (!res.success) {
-      Alert.alert("Update Profile", res.message);
+    if (!response.success) {
+      Alert.alert("Update Profile", response.message);
     } else {
-      updateUserData();
+      updateUser(response.data);
       router.back();
     }
   };
@@ -83,7 +63,7 @@ const ProfileModal = () => {
     if (user) {
       setUserData({
         name: user.name || "",
-        image_url: user.image_url || null,
+        imageUri: user.imageUrl,
       });
     }
   }, [user]);
@@ -106,7 +86,7 @@ const ProfileModal = () => {
 
           <ScrollView contentContainerStyle={commonStyles.form}>
             <View style={styles.avatarContainer}>
-              <ProfileAvatar imageSrc={user?.image_url || undefined} />
+              <ProfileAvatar imageSrc={userData?.imageUri || undefined} />
 
               <TouchableOpacity style={styles.editIcon} onPress={pickImage}>
                 <PencilIcon
@@ -118,7 +98,7 @@ const ProfileModal = () => {
 
             <FormInput
               label="Name"
-              value={userData.name}
+              value={userData.name || ""}
               onChange={(value) => setUserData({ ...userData, name: value })}
             />
           </ScrollView>

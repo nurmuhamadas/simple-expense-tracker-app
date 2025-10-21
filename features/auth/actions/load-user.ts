@@ -14,7 +14,7 @@ export const loadUserAction = async (): Promise<Response<UserEntityType>> => {
       id: userResult.id,
       name: userResult.name,
       email: userResult.email,
-      image_url: userResult.image_url || undefined,
+      imageUrl: userResult.image_url || undefined,
     };
 
     return getSuccessResponse(user, "User created successfully");

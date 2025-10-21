@@ -22,6 +22,7 @@ export type AuthContextType = {
   register: (data: RegisterEntityType) => Promise<void>;
   signOut: () => Promise<void>;
   loadUser: () => Promise<void>;
+  updateUser: (data: UserEntityType) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -71,6 +72,10 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
     }
   }, [router]);
 
+  const updateUser = async (data: UserEntityType) => {
+    setUser(data);
+  };
+
   useEffect(() => {
     loadUser();
   }, [loadUser, router]);
@@ -84,6 +89,7 @@ export const AuthProvider = ({ children }: PropsWithChildren) => {
         register,
         signOut,
         loadUser,
+        updateUser,
       }}
     >
       {children}

@@ -24,7 +24,7 @@ export const signUpAction = async (
       id: registeredUser.id,
       name: registeredUser.name,
       email: registeredUser.email,
-      image_url: registeredUser.image_url || undefined,
+      imageUrl: registeredUser.image_url || undefined,
     };
 
     return getSuccessResponse(user, "User created successfully");
@@ -38,7 +38,12 @@ const validateSignUpData = (data: RegisterEntityType) => {
   if (!data.email) throw new ClientError("Email is required");
   if (!data.password) throw new ClientError("Password is required");
 
-  if (!data.email.includes("@")) throw new ClientError("Invalid email");
+  if (data.name.length < 3) {
+    throw new ClientError("Name must be at least 3 characters");
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
+    throw new ClientError("Invalid email");
 
   if (data.password.length < 6) {
     throw new ClientError("Password must be at least 6 characters");
