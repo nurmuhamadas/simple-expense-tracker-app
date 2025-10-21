@@ -1,11 +1,8 @@
-import { PostgrestSingleResponse } from "@supabase/supabase-js";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-export const useFetchData = <T>(
-  queryFn: () => Promise<PostgrestSingleResponse<T[]>>
-) => {
-  const [data, setData] = useState<T[]>([]);
+export const useFetchData = <T>(queryFn: () => Promise<T>) => {
+  const [data, setData] = useState<T>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -15,13 +12,7 @@ export const useFetchData = <T>(
 
     const result = await queryFn();
 
-    if (result.error) {
-      setError(result.error.message);
-      setLoading(false);
-      return;
-    }
-
-    setData(result.data ?? []);
+    setData(result);
     setLoading(false);
     setError(null);
   }, [queryFn]);

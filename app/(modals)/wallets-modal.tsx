@@ -6,16 +6,14 @@ import {
   Header,
   ModalWrapper,
 } from "@/components";
-import { STORAGE_FOLDERS } from "@/constants/supabase";
 import { spacingY } from "@/constants/theme";
-import { uploadImage } from "@/services/image-service";
 import {
-  createWallet,
-  deleteWallet,
-  updateWallet,
-} from "@/services/wallet-service";
+  createWalletAction,
+  CreateWalletEntityType,
+  deleteWalletAction,
+  updateWalletAction,
+} from "@/features/wallets";
 import { commonStyles } from "@/styles/common.styles";
-import { CreateWalletDataType, UpdateWalletDataType } from "@/types/data";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, ScrollView, View } from "react-native";
@@ -30,72 +28,21 @@ const WalletsModal = () => {
 
   const isUpdate = !!oldData.id;
 
-  const [wallet, setWallet] = useState<CreateWalletDataType>({
+  const [wallet, setWallet] = useState<CreateWalletEntityType>({
     name: "",
-    image_url: "",
+    walletIconUri: "",
   });
 
-  const handleCreateWallet = async ({
-    image_url,
-    name,
-  }: CreateWalletDataType) => {
-    if (!name.trim() || !image_url) return "Please fill in all the fields";
-
-    const imageRes = await uploadImage(image_url, STORAGE_FOLDERS.wallets);
-
-    if (!imageRes.success) {
-      return imageRes.message;
-    }
-
-    const res = await createWallet({ name, image_url: imageRes.data });
-
-    if (!res.success) {
-      return res.message;
-    }
-  };
-
-  const handleUpdateWallet = async ({
-    id,
-    image_url,
-    name,
-  }: UpdateWalletDataType) => {
-    if (!name.trim() || !image_url) return "Please fill in all the fields";
-
-    let newImageUrl = oldData.image_url!;
-    if (oldData.image_url !== image_url) {
-      const imageRes = await uploadImage(image_url, STORAGE_FOLDERS.wallets);
-
-      if (!imageRes.success) {
-        return imageRes.message;
-      }
-
-      newImageUrl = imageRes.data;
-    }
-
-    const res = await updateWallet({ id, name, image_url: newImageUrl });
-
-    if (!res.success) {
-      return res.message;
-    }
-  };
-
   const handleSubmit = async () => {
-    const { name, image_url } = wallet;
+    const response = isUpdate
+      ? await updateWalletAction(Number(oldData.id!), wallet)
+      : await createWalletAction(wallet);
 
-    let error: string | undefined = undefined;
-
-    if (isUpdate) {
-      error = await handleUpdateWallet({
-        id: Number(oldData.id!),
-        name,
-        image_url,
-      });
-    } else {
-      error = await handleCreateWallet({ name, image_url });
-    }
-
-    if (error) {
-      Alert.alert(isUpdate ? "Update Wallet" : "Create Wallet", error);
+    if (!response.success) {
+      Alert.alert(
+        isUpdate ? "Update Wallet" : "Create Wallet",
+        response.message
+      );
     } else {
       router.back();
     }
@@ -104,17 +51,18 @@ const WalletsModal = () => {
   const handleDelete = async () => {
     if (!oldData.id) return;
 
-    const res = await deleteWallet(Number(oldData.id));
-    if (!res.success) {
-      Alert.alert("Delete Wallet", res.message);
-    }
+    const response = await deleteWalletAction(Number(oldData.id));
 
-    router.back();
+    if (!response.success) {
+      Alert.alert("Delete Wallet", response.message);
+    } else {
+      router.back();
+    }
   };
 
   useEffect(() => {
     if (isUpdate) {
-      setWallet({ name: oldData.name!, image_url: oldData.image_url! });
+      setWallet({ name: oldData.name!, walletIconUri: oldData.image_url! });
     }
   }, [isUpdate, oldData.name, oldData.image_url]);
 
@@ -124,7 +72,7 @@ const WalletsModal = () => {
         isUpdate={isUpdate}
         onDelete={handleDelete}
         onSubmit={handleSubmit}
-        confirmDeleteMessage="Are you sure you want to delete this wallet?\nAll transactions related will be deleted as well."
+        confirmDeleteMessage={`Are you sure you want to delete this wallet?\nAll transactions related will be deleted as well.`}
       >
         <View style={commonStyles.container}>
           <Header
@@ -143,10 +91,10 @@ const WalletsModal = () => {
             />
             <FormImageUpload
               label="Wallet Icon"
-              image={wallet.image_url || undefined}
-              onClear={() => setWallet({ ...wallet, image_url: "" })}
+              image={wallet.walletIconUri || undefined}
+              onClear={() => setWallet({ ...wallet, walletIconUri: "" })}
               onImageChange={(image) =>
-                setWallet({ ...wallet, image_url: image })
+                setWallet({ ...wallet, walletIconUri: image })
               }
             />
           </ScrollView>

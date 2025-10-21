@@ -1,8 +1,13 @@
+import { useAuth } from "@/features/auth";
 import { useFetchData } from "@/hooks/use-fetch-data";
-import { getAllWalletQuery } from "@/services/wallet-service";
+import { getAllUserWalletsService } from "@/services/wallet-service";
 
 export const useGetWalletTotals = () => {
-  const query = useFetchData(getAllWalletQuery);
+  const { user } = useAuth();
+
+  const query = useFetchData(
+    async () => await getAllUserWalletsService({ userId: user?.id || "" })
+  );
 
   const getTotals = () => {
     return query?.data?.reduce(
@@ -19,5 +24,8 @@ export const useGetWalletTotals = () => {
     );
   };
 
-  return { ...query, data: getTotals() };
+  return {
+    ...query,
+    data: getTotals() ?? { balance: 0, expense: 0, income: 0 },
+  };
 };

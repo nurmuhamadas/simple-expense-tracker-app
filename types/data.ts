@@ -10,12 +10,10 @@ export type UpdateUserDataType =
   Database["public"]["Tables"]["users"]["Update"];
 
 export type WalletDataType = Database["public"]["Tables"]["wallets"]["Row"];
-
-export type CreateWalletDataType = Pick<WalletDataType, "name" | "image_url">;
-export type UpdateWalletDataType = Pick<
-  WalletDataType,
-  "id" | "name" | "image_url"
->;
+export type CreateWalletDataType =
+  Database["public"]["Tables"]["wallets"]["Insert"];
+export type UpdateWalletDataType =
+  Database["public"]["Tables"]["wallets"]["Update"];
 
 export type TransactionDataType =
   Database["public"]["Tables"]["transactions"]["Row"];

@@ -122,7 +122,7 @@ export type Database = {
           amount: number;
           created_at: string;
           id: number;
-          image_url: string | null;
+          image_url: string;
           name: string;
           total_expense: number;
           total_income: number;
@@ -132,7 +132,7 @@ export type Database = {
           amount?: number;
           created_at?: string;
           id?: number;
-          image_url?: string | null;
+          image_url: string;
           name: string;
           total_expense?: number;
           total_income?: number;
@@ -142,7 +142,7 @@ export type Database = {
           amount?: number;
           created_at?: string;
           id?: number;
-          image_url?: string | null;
+          image_url?: string;
           name?: string;
           total_expense?: number;
           total_income?: number;
