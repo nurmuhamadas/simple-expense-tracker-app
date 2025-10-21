@@ -1,12 +1,11 @@
 import { Input, ScreenWrapper } from "@/components";
 import { colors } from "@/constants/theme";
-import { useAuth } from "@/context/auth-context";
 import { AuthContainer } from "@/features/auth";
+import { useAuth } from "@/features/auth/context/auth-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon, UserIcon } from "phosphor-react-native";
 import { useRef } from "react";
-import { Alert } from "react-native";
 
 const RegisterScreen = () => {
   const router = useRouter();
@@ -18,20 +17,11 @@ const RegisterScreen = () => {
   const passwordRef = useRef("");
 
   const handleSubmit = async () => {
-    if (!emailRef.current || !passwordRef.current || !nameRef.current) {
-      Alert.alert("Sign Up", "Please fill in all the fields");
-      return;
-    }
-
-    const res = await register(
-      emailRef.current,
-      passwordRef.current,
-      nameRef.current
-    );
-
-    if (!res.success) {
-      Alert.alert("Sign Up", res.message);
-    }
+    await register({
+      email: emailRef.current,
+      password: passwordRef.current,
+      name: nameRef.current,
+    });
   };
 
   return (

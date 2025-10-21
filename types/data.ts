@@ -3,7 +3,11 @@ import { Database } from "./supabase";
 
 export type UserDataType = Database["public"]["Tables"]["users"]["Row"];
 
-export type UpdateUserDataType = Pick<UserDataType, "name" | "image_url">;
+export type CreateUserDataType =
+  Database["public"]["Tables"]["users"]["Insert"];
+
+export type UpdateUserDataType =
+  Database["public"]["Tables"]["users"]["Update"];
 
 export type WalletDataType = Database["public"]["Tables"]["wallets"]["Row"];
 

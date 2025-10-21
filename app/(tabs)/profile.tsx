@@ -1,10 +1,9 @@
 import { Header, ScreenWrapper, Typo } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
-import { useAuth } from "@/context/auth-context";
+import { useAuth } from "@/features/auth";
 import { ProfileAvatar } from "@/features/profiles";
 import { commonStyles } from "@/styles/common.styles";
 import { verticalScale } from "@/utils/styling";
-import { supabase } from "@/utils/supabase";
 import { useRouter } from "expo-router";
 import {
   CaretRightIcon,
@@ -26,7 +25,7 @@ type AccountOptionType = {
 const ProfileScreen = () => {
   const router = useRouter();
 
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
 
   const accountOptions: AccountOptionType[] = [
     {
@@ -55,10 +54,6 @@ const ProfileScreen = () => {
     },
   ];
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-  };
-
   const showLogoutAlert = () => {
     Alert.alert("Confirm", "Are you sure you want to logout?", [
       {
@@ -67,7 +62,7 @@ const ProfileScreen = () => {
       },
       {
         text: "Logout",
-        onPress: () => handleLogout(),
+        onPress: () => signOut(),
         style: "destructive",
       },
     ]);

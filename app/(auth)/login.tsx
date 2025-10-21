@@ -1,12 +1,11 @@
 import { Input, ScreenWrapper, Typo } from "@/components";
 import { colors } from "@/constants/theme";
-import { useAuth } from "@/context/auth-context";
 import { AuthContainer } from "@/features/auth";
+import { useAuth } from "@/features/auth/context/auth-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon } from "phosphor-react-native";
 import { useRef } from "react";
-import { Alert } from "react-native";
 
 const LoginScreen = () => {
   const router = useRouter();
@@ -17,16 +16,10 @@ const LoginScreen = () => {
   const passwordRef = useRef("");
 
   const handleSubmit = async () => {
-    if (!emailRef.current || !passwordRef.current) {
-      Alert.alert("Login", "Please fill in all the fields");
-      return;
-    }
-
-    const res = await login(emailRef.current, passwordRef.current);
-
-    if (!res.success) {
-      Alert.alert("Login Failed", res.message);
-    }
+    await login({
+      email: emailRef.current,
+      password: passwordRef.current,
+    });
   };
 
   return (

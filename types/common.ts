@@ -10,3 +10,5 @@ export type ErrorResponse = {
 };
 
 export type Response<T> = SuccessResponse<T> | ErrorResponse;
+
+export type ServiceResponse<T> = Promise<T>;

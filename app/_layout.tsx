@@ -1,4 +1,4 @@
-import { AuthProvider, useAuth } from "@/context/auth-context";
+import { AuthProvider, useAuth } from "@/features/auth";
 import { Stack } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -7,8 +7,7 @@ export const unstable_settings = {
 };
 
 const SlotLayout = () => {
-  const { session } = useAuth();
-  const isLoggedIn = !!session;
+  const { isLoggedIn } = useAuth();
 
   return (
     <SafeAreaView style={{ flex: 1 }}>

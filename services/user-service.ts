@@ -1,32 +1,53 @@
-import { Response } from "@/types/common";
-import { UpdateUserDataType } from "@/types/data";
+import { ServiceResponse, SuccessResponse } from "@/types/common";
 import {
-  getErrorResponse,
-  getSuccessResponse,
-  SERVER_ERROR_RESPONSE,
-} from "@/utils/services";
+  CreateUserDataType,
+  UpdateUserDataType,
+  UserDataType,
+} from "@/types/data";
+import { ClientError, ServerError } from "@/utils/error";
+import { getSuccessResponse } from "@/utils/services";
 import { supabase } from "@/utils/supabase";
 
-export const updateUser = async (
+export const createUserService = async (
+  data: CreateUserDataType
+): Promise<ServiceResponse<UserDataType>> => {
+  const { data: user, error } = await supabase
+    .from("users")
+    .insert(data)
+    .select()
+    .single();
+
+  if (error || !user) throw new ClientError(error.message);
+
+  return user;
+};
+
+export const getUserService = async (
+  userId: string
+): Promise<ServiceResponse<UserDataType>> => {
+  const { data, error } = await supabase
+    .from("users")
+    .select("*")
+    .eq("id", userId)
+    .single();
+
+  if (error) throw new ServerError(error.message);
+
+  if (!data) throw new ClientError("User not found");
+
+  return data;
+};
+
+export const updateUserService = async (
+  userId: string,
   updatedData: Partial<UpdateUserDataType>
-): Promise<Response<null>> => {
-  try {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+): Promise<SuccessResponse<null>> => {
+  const { data, error } = await supabase
+    .from("users")
+    .update(updatedData)
+    .eq("id", userId);
 
-    if (!user) {
-      return getErrorResponse("You are not logged in");
-    }
+  if (error) throw new ClientError(error.message);
 
-    const { data } = await supabase
-      .from("users")
-      .update(updatedData)
-      .eq("id", user.id);
-
-    return getSuccessResponse(data, "User updated successfully");
-  } catch (error) {
-    console.log("Error updating user: ", error);
-    return SERVER_ERROR_RESPONSE;
-  }
+  return getSuccessResponse(data, "User updated successfully");
 };
