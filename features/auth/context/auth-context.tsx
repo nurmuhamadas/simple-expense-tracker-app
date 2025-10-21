@@ -13,7 +13,7 @@ import { loadUserAction } from "../actions/load-user";
 import { signInAction } from "../actions/sign-in";
 import { signOutAction } from "../actions/sign-out";
 import { signUpAction } from "../actions/sign-up";
-import { LoginEntityType, RegisterEntityType } from "../types";
+import { LoginEntityType, RegisterEntityType } from "../schema";
 
 export type AuthContextType = {
   isLoggedIn: boolean;

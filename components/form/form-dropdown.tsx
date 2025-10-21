@@ -2,7 +2,7 @@ import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, View, ViewStyle } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
-import FormLabel from "./form-label";
+import { FormLabel } from "./form-label";
 
 interface FormDropdownProps<T> {
   containerStyle?: ViewStyle;

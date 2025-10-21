@@ -7,7 +7,7 @@ import DateTimePicker, {
 import React, { useState } from "react";
 import { Platform, Pressable, StyleSheet, View, ViewStyle } from "react-native";
 import { Typo } from "../typo";
-import FormLabel from "./form-label";
+import { FormLabel } from "./form-label";
 
 interface FormDatePickerProps {
   containerStyle?: ViewStyle;
