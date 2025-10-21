@@ -1,7 +1,6 @@
 import { Input, ScreenWrapper } from "@/components";
 import { colors } from "@/constants/theme";
-import { AuthContainer } from "@/features/auth";
-import { useAuth } from "@/features/auth/context/auth-context";
+import { AuthContainer, useAuth } from "@/features/auth";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon, UserIcon } from "phosphor-react-native";

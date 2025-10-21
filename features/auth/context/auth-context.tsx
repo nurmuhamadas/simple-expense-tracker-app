@@ -1,4 +1,4 @@
-import { UserEntityType } from "@/features/profiles/types";
+import { UserEntityType } from "@/features/profiles";
 import { useRouter } from "expo-router";
 import {
   createContext,

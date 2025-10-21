@@ -6,7 +6,7 @@ import {
   ModalWrapper,
 } from "@/components";
 import { colors, spacingY } from "@/constants/theme";
-import { useAuth } from "@/features/auth/context/auth-context";
+import { useAuth } from "@/features/auth";
 import {
   ProfileAvatar,
   updateUserAction,

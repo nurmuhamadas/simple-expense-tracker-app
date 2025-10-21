@@ -13,14 +13,12 @@ import {
   createTransactionAction,
   CreateTransactionEntityType,
   deleteTransactionAction,
+  expenseCategories,
   mapTransactionParamsToTransactionEntity,
   TransactionModalParams,
+  transactionTypes,
   updateTransactionAction,
 } from "@/features/transactions";
-import {
-  expenseCategories,
-  transactionTypes,
-} from "@/features/transactions/utils/data";
 import { useGetWalletOptions } from "@/features/wallets";
 import { commonStyles } from "@/styles/common.styles";
 import { useLocalSearchParams, useRouter } from "expo-router";

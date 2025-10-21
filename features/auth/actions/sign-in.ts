@@ -1,4 +1,4 @@
-import { UserEntityType } from "@/features/profiles/types";
+import { UserEntityType } from "@/features/profiles";
 import { signInWithEmailService } from "@/services/auth-service";
 import { getUserService } from "@/services/user-service";
 import { Response } from "@/types/common";
