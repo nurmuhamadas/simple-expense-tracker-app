@@ -8,111 +8,49 @@ import {
   Header,
   ModalWrapper,
 } from "@/components";
-import { expenseCategories, transactionTypes } from "@/constants/data";
-import { STORAGE_FOLDERS } from "@/constants/supabase";
 import { spacingY } from "@/constants/theme";
-import { useGetWalletOptions } from "@/features/wallets";
-import { uploadImage } from "@/services/image-service";
 import {
-  createTransaction,
-  updateTransaction,
-} from "@/services/transaction-service";
-import { deleteWallet } from "@/services/wallet-service";
+  createTransactionAction,
+  CreateTransactionEntityType,
+  deleteTransactionAction,
+  mapTransactionParamsToTransactionEntity,
+  TransactionModalParams,
+  updateTransactionAction,
+} from "@/features/transactions";
+import {
+  expenseCategories,
+  transactionTypes,
+} from "@/features/transactions/utils/data";
+import { useGetWalletOptions } from "@/features/wallets";
 import { commonStyles } from "@/styles/common.styles";
-import { CreateTransactionDataType } from "@/types/data";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, ScrollView, View } from "react-native";
 
 const TransactionModal = () => {
   const router = useRouter();
-  const oldTransaction = useLocalSearchParams<{
-    amount: string;
-    category?: string;
-    created_at: string;
-    date: string;
-    description?: string;
-    id: string;
-    image_url?: string;
-    type: string;
-    user_id: string;
-    wallet_id: string;
-  }>();
+  const oldTransaction = useLocalSearchParams<TransactionModalParams>();
 
   const isUpdate = !!oldTransaction.id;
 
-  const [transaction, setTransaction] = useState<CreateTransactionDataType>({
-    amount: 0,
-    image_url: "",
-    category: "",
-    date: new Date(),
-    description: "",
+  const [transaction, setTransaction] = useState<CreateTransactionEntityType>({
     type: "expense",
-    wallet_id: 0,
+    amount: 0,
+    date: new Date(),
+    walletId: 0,
   });
 
   const { data: walletOptions } = useGetWalletOptions();
 
-  const validateFields = (data: CreateTransactionDataType) => {
-    if (
-      !data.amount ||
-      !data.date ||
-      !data.description ||
-      !data.type ||
-      (data.type === "expense" && !data.category) ||
-      !data.wallet_id
-    ) {
-      return "Please fill in all the fields";
-    }
-
-    if (data.amount < 0) {
-      return "Amount cannot be negative";
-    }
-  };
-
   const handleSubmit = async () => {
-    let error = validateFields(transaction);
+    const response = isUpdate
+      ? await updateTransactionAction(oldTransaction.id, transaction)
+      : await createTransactionAction(transaction);
 
-    let imageUrl: string | undefined;
-
-    if (transaction.image_url) {
-      const imgRes = await uploadImage(
-        transaction.image_url,
-        STORAGE_FOLDERS.transactions
-      );
-
-      if (!imgRes.success) {
-        return imgRes.message;
-      }
-
-      imageUrl = imgRes.data;
-    }
-
-    if (isUpdate) {
-      const res = await updateTransaction({
-        ...transaction,
-        id: oldTransaction.id!,
-        image_url: imageUrl ?? null,
-      });
-
-      if (!res.success) {
-        error = res.message;
-      }
-    } else {
-      const res = await createTransaction({
-        ...transaction,
-        image_url: imageUrl ?? null,
-      });
-
-      if (!res.success) {
-        error = res.message;
-      }
-    }
-
-    if (error) {
+    if (!response.success) {
       Alert.alert(
         isUpdate ? "Update Transaction" : "Create Transaction",
-        error
+        response.message
       );
     } else {
       router.back();
@@ -122,10 +60,10 @@ const TransactionModal = () => {
   const handleDelete = async () => {
     if (!oldTransaction.id) return;
 
-    const res = await deleteWallet(Number(oldTransaction.id));
+    const res = await deleteTransactionAction(oldTransaction.id);
 
     if (!res.success) {
-      Alert.alert("Delete Wallet", res.message);
+      Alert.alert("Delete Transaction", res.message);
     }
 
     router.back();
@@ -133,20 +71,11 @@ const TransactionModal = () => {
 
   useEffect(() => {
     if (isUpdate) {
-      setTransaction({
-        ...oldTransaction,
-        date: new Date(oldTransaction.date),
-        amount: Number(oldTransaction.amount),
-        category: oldTransaction.category || null,
-        description: oldTransaction.description || null,
-        image_url: oldTransaction.image_url || null,
-        wallet_id: Number(oldTransaction.wallet_id),
-      });
+      setTransaction(mapTransactionParamsToTransactionEntity(oldTransaction));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isUpdate, JSON.stringify(oldTransaction)]);
 
-  // TODO: create validation form service also for wallet
   return (
     <ModalWrapper>
       <FormContainer
@@ -179,9 +108,9 @@ const TransactionModal = () => {
             <FormDropdown
               label="Wallet"
               options={walletOptions}
-              selectedOption={transaction.wallet_id}
+              selectedOption={transaction.walletId}
               setSelectedOption={(option) => {
-                setTransaction({ ...transaction, wallet_id: option });
+                setTransaction({ ...transaction, walletId: option });
               }}
             />
             {transaction.type === "expense" && (
@@ -228,10 +157,10 @@ const TransactionModal = () => {
             <FormImageUpload
               label="Receipt"
               optional
-              image={transaction.image_url || undefined}
-              onClear={() => setTransaction({ ...transaction, image_url: "" })}
+              image={transaction.receiptUri || undefined}
+              onClear={() => setTransaction({ ...transaction, receiptUri: "" })}
               onImageChange={(uri) =>
-                setTransaction({ ...transaction, image_url: uri })
+                setTransaction({ ...transaction, receiptUri: uri })
               }
             />
           </ScrollView>

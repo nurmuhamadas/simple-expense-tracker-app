@@ -38,7 +38,7 @@ export const FormDropdown = <T,>({
         labelField="label"
         valueField="value"
         value={selectedOption}
-        onChange={setSelectedOption}
+        onChange={(item) => setSelectedOption(item.value)}
       />
     </View>
   );

@@ -1,3 +1,4 @@
+import { TransactionTypeType } from "@/features/transactions";
 import { ServiceResponse } from "@/types/common";
 import {
   CreateWalletDataType,
@@ -66,6 +67,32 @@ export const deleteWalletService = async (
   return wallet.id;
 };
 
+export const updateWalletByTransaction = async (
+  walletId: number,
+  amount: number,
+  type: TransactionTypeType
+): Promise<ServiceResponse<WalletDataType>> => {
+  const wallet = await getWalletByIdService(walletId);
+
+  const expense = type === "expense" ? amount : 0;
+  const income = type === "income" ? amount : 0;
+
+  const { data: newWallet, error } = await supabase
+    .from("wallets")
+    .update({
+      amount: wallet.amount - expense + income,
+      total_expense: wallet.total_expense + expense,
+      total_income: wallet.total_income + income,
+    })
+    .eq("id", walletId)
+    .select("*")
+    .single();
+
+  if (error || !newWallet) throw new ClientError(error.message);
+
+  return newWallet;
+};
+
 export const getWalletByIdService = async (
   id: number
 ): Promise<ServiceResponse<WalletDataType>> => {
@@ -116,3 +143,57 @@ export const getUserWalletsService = async ({
 
   return data;
 };
+
+// export const updateWalletForNewTransaction = async (
+//   walletId: number,
+//   amount: number,
+//   type: string
+// ): Promise<Response<WalletDataType>> => {
+//   try {
+//     const { data: user } = await checkUserAuthService();
+
+//     const { data: currentWallet } = await checkWalletOwner(user.id, walletId);
+
+//     let currentBalance = currentWallet.amount;
+//     let currentIncome = currentWallet.total_income;
+//     let currentExpense = currentWallet.total_expense;
+
+//     if (type === "expense") {
+//       if (currentBalance < amount) {
+//         throw new ClientError("Insufficient balance");
+//       }
+
+//       currentBalance -= amount;
+//       currentExpense += amount;
+//     } else {
+//       currentBalance += amount;
+//       currentIncome += amount;
+//     }
+
+//     const { error } = await supabase
+//       .from("wallets")
+//       .update({
+//         amount: currentBalance,
+//         total_income: currentIncome,
+//         total_expense: currentExpense,
+//       })
+//       .eq("id", walletId);
+
+//     if (error) throw new ClientError(error.message);
+
+//     return getSuccessResponse(
+//       {
+//         ...currentWallet,
+//         amount: currentBalance,
+//         total_income: currentIncome,
+//         total_expense: currentExpense,
+//       },
+//       "Wallet updated successfully"
+//     );
+//   } catch (error) {
+//     return getErrorResponse(
+//       "Error updating wallet for transaction",
+//       error as Error
+//     );
+//   }
+// };

@@ -10,6 +10,7 @@ export const commonStyles = StyleSheet.create({
   form: {
     gap: spacingY._30,
     marginTop: spacingY._15,
+    paddingBottom: spacingY._30,
   },
   flexRow: {
     flexDirection: "row",

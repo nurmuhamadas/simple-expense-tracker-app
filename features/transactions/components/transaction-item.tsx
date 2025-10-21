@@ -1,6 +1,9 @@
 import { Typo } from "@/components";
-import { expenseCategories, incomeCategory } from "@/constants/data";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import {
+  expenseCategories,
+  incomeCategory,
+} from "@/features/transactions/utils/data";
 import { CategoryType, TransactionDataType } from "@/types/data";
 import { formatDate } from "@/utils/date";
 import { verticalScale } from "@/utils/styling";

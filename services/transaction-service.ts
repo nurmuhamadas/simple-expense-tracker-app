@@ -1,189 +1,140 @@
-import { Response } from "@/types/common";
+import { ServiceResponse } from "@/types/common";
 import {
   CreateTransactionDataType,
   TransactionDataType,
   UpdateTransactionDataType,
 } from "@/types/data";
-import {
-  getErrorResponse,
-  getSuccessResponse,
-  SERVER_ERROR_RESPONSE,
-} from "@/utils/services";
+import { ClientError } from "@/utils/error";
 import { supabase } from "@/utils/supabase";
-import { deleteImageByPublicUrl } from "./image-service";
-import { updateWalletForNewTransaction } from "./wallet-service";
 
-export const createTransaction = async (
+export const createTransactionService = async (
   data: CreateTransactionDataType
-): Promise<Response<null>> => {
-  try {
-    const currentWallet = await updateWalletForNewTransaction(
-      data.wallet_id,
-      data.amount,
-      data.type
-    );
-
-    if (!currentWallet.success) {
-      if (data.image_url) {
-        deleteImageByPublicUrl(data.image_url);
-      }
-
-      return currentWallet;
-    }
-
-    const { error } = await supabase.from("transactions").insert({
+): ServiceResponse<TransactionDataType> => {
+  const { data: transaction, error } = await supabase
+    .from("transactions")
+    .insert({
       amount: data.amount,
       type: data.type,
       category: data.category,
-      date: data.date.toISOString(),
+      date: data.date,
       description: data.description,
       wallet_id: data.wallet_id,
-      user_id: currentWallet.data.user_id,
+      user_id: data.user_id,
       image_url: data.image_url,
-    });
+    })
+    .select()
+    .single();
 
-    if (error) {
-      if (data.image_url) {
-        deleteImageByPublicUrl(data.image_url);
-      }
+  if (error || !transaction) throw new ClientError(error.message);
 
-      console.log("Error creating transaction", error);
-      return getErrorResponse(error.message);
-    }
-
-    return getSuccessResponse(null, "Transaction created successfully");
-  } catch (error) {
-    if (data.image_url) {
-      deleteImageByPublicUrl(data.image_url);
-    }
-
-    console.log("Error creating transaction", error);
-    return SERVER_ERROR_RESPONSE;
-  }
+  return transaction;
 };
 
-export const updateTransaction = async (
+export const updateTransactionService = async (
+  id: string,
   data: UpdateTransactionDataType
-): Promise<Response<null>> => {
-  try {
-    const currentTransaction = await checkTransactionOwnerAndReturn(data.id);
+): ServiceResponse<TransactionDataType> => {
+  const { data: transaction, error } = await supabase
+    .from("transactions")
+    .update({
+      amount: data.amount,
+      type: data.type,
+      category: data.category,
+      date: data.date,
+      description: data.description,
+      wallet_id: data.wallet_id,
+      image_url: data.image_url,
+    })
+    .eq("id", id)
+    .select()
+    .single();
 
-    if (!currentTransaction.success) {
-      if (data.image_url) {
-        deleteImageByPublicUrl(data.image_url);
-      }
+  if (error || !transaction) throw new ClientError(error.message);
 
-      return currentTransaction;
-    }
-
-    const shouldRevertOriginalWallet =
-      currentTransaction.data.amount !== data.amount ||
-      currentTransaction.data.type !== data.type ||
-      currentTransaction.data.wallet_id !== data.wallet_id;
-
-    if (shouldRevertOriginalWallet) {
-      await updateWalletForNewTransaction(
-        currentTransaction.data.wallet_id,
-        -currentTransaction.data.amount,
-        currentTransaction.data.type
-      );
-      await updateWalletForNewTransaction(
-        data.wallet_id,
-        data.amount,
-        data.type
-      );
-    }
-
-    const { error } = await supabase
-      .from("transactions")
-      .update({
-        amount: data.amount,
-        type: data.type,
-        category: data.category,
-        date: data.date.toISOString(),
-        description: data.description,
-        wallet_id: data.wallet_id,
-        image_url: data.image_url,
-      })
-      .eq("id", data.id);
-
-    if (
-      currentTransaction.data.image_url &&
-      data.image_url !== currentTransaction.data.image_url
-    ) {
-      await deleteImageByPublicUrl(currentTransaction.data.image_url);
-    }
-
-    if (error) {
-      if (data.image_url) {
-        deleteImageByPublicUrl(data.image_url);
-      }
-
-      console.log("Error updating transaction", error);
-      return getErrorResponse(error.message);
-    }
-
-    return getSuccessResponse(null, "Transaction updated successfully");
-  } catch (error) {
-    if (data.image_url) {
-      deleteImageByPublicUrl(data.image_url);
-    }
-
-    console.log("Error updating transaction", error);
-    return SERVER_ERROR_RESPONSE;
-  }
+  return transaction;
 };
 
-const checkTransactionOwnerAndReturn = async (
-  transactionId: string
-): Promise<Response<TransactionDataType>> => {
-  try {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+export const deleteTransactionService = async (
+  id: string
+): ServiceResponse<string> => {
+  const { data: transaction, error } = await supabase
+    .from("transactions")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .single();
 
-    if (!user) {
-      return getErrorResponse("You are not logged in");
-    }
+  if (error || !transaction) throw new ClientError(error.message);
 
-    const currentTransaction = await supabase
-      .from("transactions")
-      .select("*")
-      .eq("id", transactionId)
-      .single();
-
-    if (!currentTransaction.data) {
-      return getErrorResponse("Transaction not found");
-    }
-
-    if (currentTransaction.data.user_id !== user.id) {
-      return getErrorResponse("You are not authorized to perform this action!");
-    }
-
-    return getSuccessResponse(currentTransaction.data, "Transaction found");
-  } catch (error) {
-    console.log("Error getting transaction", error);
-    return SERVER_ERROR_RESPONSE;
-  }
+  return transaction.id;
 };
 
-export const fetchWeeklyTransactions = async () => {
-  try {
-    const today = new Date();
-    await supabase
-      .from("transactions")
-      .select("*")
-      .gte("created_at", today.toISOString())
-      .lte("created_at", new Date(today.getDate() - 7))
-      .order("created_at", { ascending: false });
-  } catch (error) {
-    console.log("Error getting transactions", error);
-  }
+export const deleteTransactionsByWalletIdService = async (
+  walletId: number
+): ServiceResponse<string[]> => {
+  const { data, error } = await supabase
+    .from("transactions")
+    .delete()
+    .eq("wallet_id", walletId)
+    .select("image_url");
+
+  if (error || !data) throw new ClientError(error.message);
+
+  return data
+    .map((transaction) => transaction.image_url)
+    .filter((url) => !!url) as string[];
 };
 
-export const getLastTransactionsQuery = async () =>
-  await supabase
+export const getTransactionByIdService = async (
+  id: string
+): ServiceResponse<TransactionDataType> => {
+  const { data: transaction, error } = await supabase
+    .from("transactions")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !transaction) throw new ClientError(error.message);
+
+  return transaction;
+};
+
+export const getTransactionsByTimeRangeService = async ({
+  startTime,
+  endTime,
+}: {
+  startTime: Date;
+  endTime: Date;
+}) => {
+  const { data } = await supabase
+    .from("transactions")
+    .select("*")
+    .gte("created_at", endTime)
+    .lte("created_at", startTime)
+    .order("created_at", { ascending: false });
+
+  if (!data) return [];
+
+  return data;
+};
+
+export const getTransactionsService = async ({
+  userId,
+  limit = 10,
+  offset = 0,
+}: {
+  userId: string;
+  limit?: number;
+  offset?: number;
+}) => {
+  const { data } = await supabase
     .from("transactions")
     .select("*")
     .order("created_at", { ascending: false })
-    .limit(10);
+    .range(offset, offset + limit)
+    .eq("user_id", userId);
+
+  if (!data) return [];
+
+  return data;
+};

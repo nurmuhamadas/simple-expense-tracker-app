@@ -7,14 +7,19 @@ export const useFetchData = <T>(queryFn: () => Promise<T>) => {
   const [error, setError] = useState<string | null>(null);
 
   const fetchData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+    try {
+      setLoading(true);
+      setError(null);
 
-    const result = await queryFn();
+      const result = await queryFn();
 
-    setData(result);
-    setLoading(false);
-    setError(null);
+      setData(result);
+      setLoading(false);
+      setError(null);
+    } catch (error) {
+      setError((error as Error).message);
+      setLoading(false);
+    }
   }, [queryFn]);
 
   useFocusEffect(

@@ -1,5 +1,6 @@
 import { CategoryType, ExpenseCategoriesType } from "@/types/data";
 import * as Icons from "phosphor-react-native";
+import { TransactionTypeType } from "../schema";
 
 export const expenseCategories: ExpenseCategoriesType = {
   groceries: {
@@ -83,7 +84,8 @@ export const incomeCategory: CategoryType = {
   bgColor: "#16a34a", // Dark
 };
 
-export const transactionTypes = [
-  { label: "Expense", value: "expense" },
-  { label: "Income", value: "income" },
-];
+export const transactionTypes: { label: string; value: TransactionTypeType }[] =
+  [
+    { label: "Expense", value: "expense" },
+    { label: "Income", value: "income" },
+  ];

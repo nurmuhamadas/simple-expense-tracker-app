@@ -1,5 +1,6 @@
 import { checkUserAuthService } from "@/services/auth-service";
 import { deleteImageByPublicUrl } from "@/services/image-service";
+import { deleteTransactionsByWalletIdService } from "@/services/transaction-service";
 import {
   deleteWalletService,
   getWalletByIdService,
@@ -20,11 +21,15 @@ export const deleteWalletAction = async (
       throw new ClientError("You are not the owner of this wallet");
     }
 
-    // TODO: Delete all related transactions
+    const imageUrls = await deleteTransactionsByWalletIdService(id);
 
-    await deleteImageByPublicUrl(currentWallet.image_url);
+    for (const imageUrl of imageUrls) {
+      await deleteImageByPublicUrl(imageUrl);
+    }
 
     await deleteWalletService(id);
+
+    await deleteImageByPublicUrl(currentWallet.image_url);
 
     return getSuccessResponse(id, "Wallet deleted successfully");
   } catch (error) {

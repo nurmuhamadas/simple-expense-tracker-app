@@ -39,7 +39,7 @@ export const WalletListItem = ({
         <View style={styles.nameContainer}>
           <Typo size={16}>{item.name}</Typo>
           <Typo size={14} color={colors.neutral400}>
-            ${item.amount}
+            {item.amount < 0 ? "-" : ""}${Math.abs(item.amount)}
           </Typo>
         </View>
 
