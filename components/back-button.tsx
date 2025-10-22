@@ -1,4 +1,5 @@
-import { colors, radius } from "@/constants/theme";
+import { radius } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { CaretLeftIcon } from "phosphor-react-native";
@@ -11,23 +12,28 @@ interface BackButtonProps {
 export const BackButton = ({ style, iconSize = 24 }: BackButtonProps) => {
   const router = useRouter();
 
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   return (
     <TouchableOpacity onPress={router.back} style={[styles.button, style]}>
       <CaretLeftIcon
         size={verticalScale(iconSize)}
-        color={colors.white}
+        color={colors.neutral}
         weight="bold"
       />
     </TouchableOpacity>
   );
 };
 
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: colors.neutral600,
-    alignSelf: "flex-start",
-    borderRadius: radius._12,
-    borderCurve: "continuous",
-    padding: 5,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    button: {
+      backgroundColor: colors.neutral600,
+      alignSelf: "flex-start",
+      borderRadius: radius._12,
+      borderCurve: "continuous",
+      padding: 5,
+    },
+  });

@@ -1,5 +1,6 @@
 import { Typo } from "@/components";
-import { colors, radius, spacingX } from "@/constants/theme";
+import { radius, spacingX } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { WalletDataType } from "@/types/data";
 import { formatMoney } from "@/utils/formatter";
 import { verticalScale } from "@/utils/styling";
@@ -19,6 +20,10 @@ export const WalletListItem = ({
   item,
   router,
 }: WalletListItemProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const openWallet = () => {
     router.push({
       pathname: "/wallets-modal",
@@ -48,31 +53,32 @@ export const WalletListItem = ({
         <CaretRightIcon
           size={verticalScale(20)}
           weight="bold"
-          color={colors.white}
+          color={colors.neutral}
         />
       </TouchableOpacity>
     </Animated.View>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: verticalScale(17),
-  },
-  imageContainer: {
-    height: verticalScale(45),
-    width: verticalScale(45),
-    borderWidth: 1,
-    borderColor: colors.neutral600,
-    borderRadius: radius._12,
-    borderCurve: "continuous",
-    overflow: "hidden",
-  },
-  nameContainer: {
-    flex: 1,
-    gap: 2,
-    marginLeft: spacingX._10,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginBottom: verticalScale(17),
+    },
+    imageContainer: {
+      height: verticalScale(45),
+      width: verticalScale(45),
+      borderWidth: 1,
+      borderColor: colors.neutral600,
+      borderRadius: radius._12,
+      borderCurve: "continuous",
+      overflow: "hidden",
+    },
+    nameContainer: {
+      flex: 1,
+      gap: 2,
+      marginLeft: spacingX._10,
+    },
+  });

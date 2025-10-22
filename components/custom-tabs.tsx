@@ -1,4 +1,5 @@
-import { colors, spacingY } from "@/constants/theme";
+import { spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import {
@@ -15,6 +16,10 @@ export const CustomTabs = ({
   descriptors,
   navigation,
 }: BottomTabBarProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const tabBarIcons: Record<string, (focused: boolean) => JSX.Element> = {
     home: (focused: boolean) => (
       <HouseIcon
@@ -90,20 +95,21 @@ export const CustomTabs = ({
   );
 };
 
-const styles = StyleSheet.create({
-  tabBarContainer: {
-    flexDirection: "row",
-    width: "100%",
-    height: Platform.OS === "ios" ? verticalScale(73) : verticalScale(55),
-    backgroundColor: colors.neutral800,
-    justifyContent: "space-around",
-    alignItems: "center",
-    borderTopColor: colors.neutral700,
-    borderTopWidth: 1,
-  },
-  tabBarItem: {
-    marginBottom: Platform.OS === "ios" ? spacingY._10 : spacingY._5,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    tabBarContainer: {
+      flexDirection: "row",
+      width: "100%",
+      height: Platform.OS === "ios" ? verticalScale(73) : verticalScale(55),
+      backgroundColor: colors.neutral800,
+      justifyContent: "space-around",
+      alignItems: "center",
+      borderTopColor: colors.neutral700,
+      borderTopWidth: 1,
+    },
+    tabBarItem: {
+      marginBottom: Platform.OS === "ios" ? spacingY._10 : spacingY._5,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+  });

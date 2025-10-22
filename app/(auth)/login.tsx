@@ -1,5 +1,5 @@
 import { Input, ScreenWrapper, Typo } from "@/components";
-import { colors } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { AuthContainer, LoginEntityType, useAuth } from "@/features/auth";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
@@ -10,6 +10,7 @@ const LoginScreen = () => {
   const router = useRouter();
 
   const { login } = useAuth();
+  const { colors } = useTheme();
 
   const data = useRef<LoginEntityType>({
     email: "",

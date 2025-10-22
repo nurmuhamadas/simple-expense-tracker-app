@@ -1,4 +1,5 @@
-import { colors, radius } from "@/constants/theme";
+import { radius } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { getFilePath } from "@/services/image-service";
 import { scale, verticalScale } from "@/utils/styling";
 import { Image } from "expo-image";
@@ -23,6 +24,10 @@ export const ImageUpload = ({
   imageStyle,
   placeholder = "",
 }: ImageUploadProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
@@ -60,7 +65,7 @@ export const ImageUpload = ({
             <XCircleIcon
               size={verticalScale(24)}
               weight="fill"
-              color={colors.white}
+              color={colors.neutral}
             />
           </TouchableOpacity>
         </View>
@@ -69,33 +74,34 @@ export const ImageUpload = ({
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    height: verticalScale(54),
-    backgroundColor: colors.neutral700,
-    borderRadius: radius._15,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 10,
-    borderWidth: 1,
-    borderColor: colors.neutral50,
-    borderStyle: "dashed",
-  },
-  image: {
-    height: scale(150),
-    width: scale(150),
-    borderRadius: radius._15,
-    borderCurve: "continuous",
-    overflow: "hidden",
-  },
-  deleteIcon: {
-    position: "absolute",
-    top: verticalScale(6),
-    right: verticalScale(6),
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 1,
-    shadowRadius: 10,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      height: verticalScale(54),
+      backgroundColor: colors.neutral700,
+      borderRadius: radius._15,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 10,
+      borderWidth: 1,
+      borderColor: colors.neutral50,
+      borderStyle: "dashed",
+    },
+    image: {
+      height: scale(150),
+      width: scale(150),
+      borderRadius: radius._15,
+      borderCurve: "continuous",
+      overflow: "hidden",
+    },
+    deleteIcon: {
+      position: "absolute",
+      top: verticalScale(6),
+      right: verticalScale(6),
+      shadowColor: colors.neutral1000,
+      shadowOffset: { width: 0, height: 5 },
+      shadowOpacity: 1,
+      shadowRadius: 10,
+    },
+  });

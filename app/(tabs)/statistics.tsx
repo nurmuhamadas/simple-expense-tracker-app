@@ -1,5 +1,6 @@
 import { Header, Loading, ScreenWrapper } from "@/components";
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { useAuth } from "@/features/auth";
 import { StatTypeType, useGetTransactionStats } from "@/features/statistics";
 import { TransactionList } from "@/features/transactions";
@@ -13,6 +14,10 @@ const statType = ["Last 7 Days", "Last 30 Days", "Last 12 Months"];
 
 const StatisticsScreen = () => {
   const { user } = useAuth();
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { data, loading, transactions } = useGetTransactionStats(
@@ -54,7 +59,7 @@ const StatisticsScreen = () => {
             backgroundColor={colors.neutral800}
             appearance="dark"
             activeFontStyle={styles.segmentFontStyle}
-            fontStyle={{ ...styles.segmentFontStyle, color: colors.white }}
+            fontStyle={{ ...styles.segmentFontStyle, color: colors.neutral }}
             style={styles.segmentStyle}
           />
 
@@ -88,7 +93,7 @@ const StatisticsScreen = () => {
 
             {loading && (
               <View style={styles.chartLoadingContainer}>
-                <Loading color={colors.white} />
+                <Loading color={colors.neutral} />
               </View>
             )}
           </View>
@@ -109,43 +114,44 @@ const StatisticsScreen = () => {
 
 export default StatisticsScreen;
 
-const styles = StyleSheet.create({
-  chartContainer: {
-    position: "relative",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  chartLoadingContainer: {
-    position: "absolute",
-    width: "100%",
-    height: "100%",
-    borderRadius: radius._12,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-  },
-  noChart: {
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    height: verticalScale(210),
-  },
-  searchIcon: {
-    backgroundColor: colors.neutral700,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 100,
-    height: verticalScale(35),
-    width: verticalScale(35),
-    borderCurve: "continuous",
-  },
-  segmentStyle: {
-    height: verticalScale(37),
-  },
-  segmentFontStyle: {
-    fontSize: verticalScale(13),
-    fontWeight: "bold",
-    color: colors.black,
-  },
-  container: {
-    paddingHorizontal: spacingX._20,
-    paddingVertical: spacingY._5,
-    gap: spacingY._10,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    chartContainer: {
+      position: "relative",
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    chartLoadingContainer: {
+      position: "absolute",
+      width: "100%",
+      height: "100%",
+      borderRadius: radius._12,
+      backgroundColor: colors.loadingContainer,
+    },
+    noChart: {
+      backgroundColor: colors.loadingContainer,
+      height: verticalScale(210),
+    },
+    searchIcon: {
+      backgroundColor: colors.neutral700,
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: 100,
+      height: verticalScale(35),
+      width: verticalScale(35),
+      borderCurve: "continuous",
+    },
+    segmentStyle: {
+      height: verticalScale(37),
+    },
+    segmentFontStyle: {
+      fontSize: verticalScale(13),
+      fontWeight: "bold",
+      color: colors.neutral1000,
+    },
+    container: {
+      paddingHorizontal: spacingX._20,
+      paddingVertical: spacingY._5,
+      gap: spacingY._10,
+    },
+  });

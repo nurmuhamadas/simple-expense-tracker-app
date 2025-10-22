@@ -1,5 +1,6 @@
 import { Loading, Typo } from "@/components";
-import { colors, spacingY } from "@/constants/theme";
+import { spacingY } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { TransactionDataType } from "@/types/data";
 import { verticalScale } from "@/utils/styling";
 import { FlashList } from "@shopify/flash-list";
@@ -20,6 +21,8 @@ export const TransactionList = ({
   emptyListMessage,
 }: TransactionListProps) => {
   const router = useRouter();
+
+  const { colors } = useTheme();
 
   const handleClick = (item: TransactionDataType) => {
     router.push({

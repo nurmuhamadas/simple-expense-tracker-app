@@ -1,4 +1,5 @@
-import { colors, spacingX } from "@/constants/theme";
+import { darkColors, spacingX } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { View } from "react-native";
 import { Typo } from "../typo";
 
@@ -7,6 +8,8 @@ interface FormLabelProps {
   label: string;
 }
 export function FormLabel({ label, optional }: FormLabelProps) {
+  const { colors } = useTheme();
+
   return optional ? (
     <View
       style={{
@@ -16,7 +19,7 @@ export function FormLabel({ label, optional }: FormLabelProps) {
       }}
     >
       <Typo color={colors.neutral200}>{label}</Typo>
-      <Typo color={colors.neutral500} size={14}>
+      <Typo color={darkColors.neutral500} size={14}>
         (optional)
       </Typo>
     </View>

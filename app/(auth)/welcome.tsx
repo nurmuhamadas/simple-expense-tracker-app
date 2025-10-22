@@ -1,5 +1,6 @@
 import { Button, ScreenWrapper, Typo } from "@/components";
-import { colors, spacingX, spacingY } from "@/constants/theme";
+import { spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -8,6 +9,10 @@ import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
 const WelcomeScreen = () => {
   const router = useRouter();
+
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
 
   return (
     <ScreenWrapper>
@@ -80,32 +85,33 @@ const WelcomeScreen = () => {
 
 export default WelcomeScreen;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-  },
-  welcomeImage: {
-    width: "100%",
-    height: verticalScale(300),
-    alignSelf: "center",
-  },
-  loginButton: {
-    alignSelf: "flex-end",
-    marginRight: spacingX._20,
-  },
-  footer: {
-    backgroundColor: colors.neutral900,
-    alignItems: "center",
-    paddingTop: verticalScale(30),
-    paddingBottom: verticalScale(45),
-    gap: spacingY._20,
-    elevation: 10,
-    shadowRadius: 25,
-    shadowOpacity: 0.15,
-  },
-  buttonContainer: {
-    width: "100%",
-    paddingHorizontal: spacingX._25,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: "center",
+    },
+    welcomeImage: {
+      width: "100%",
+      height: verticalScale(300),
+      alignSelf: "center",
+    },
+    loginButton: {
+      alignSelf: "flex-end",
+      marginRight: spacingX._20,
+    },
+    footer: {
+      backgroundColor: colors.neutral900,
+      alignItems: "center",
+      paddingTop: verticalScale(30),
+      paddingBottom: verticalScale(45),
+      gap: spacingY._20,
+      elevation: 10,
+      shadowRadius: 25,
+      shadowOpacity: 0.15,
+    },
+    buttonContainer: {
+      width: "100%",
+      paddingHorizontal: spacingX._25,
+    },
+  });

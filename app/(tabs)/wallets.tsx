@@ -1,5 +1,6 @@
 import { Loading, ScreenWrapper, Typo } from "@/components";
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { WalletListItem, useGetWallets } from "@/features/wallets";
 import { commonStyles } from "@/styles/common.styles";
 import { formatMoney } from "@/utils/formatter";
@@ -11,6 +12,10 @@ import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
 const WalletsScreen = () => {
   const router = useRouter();
 
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const { loading, data } = useGetWallets();
 
   const getTotalBalance = () => {
@@ -18,7 +23,7 @@ const WalletsScreen = () => {
   };
 
   return (
-    <ScreenWrapper style={{ backgroundColor: colors.black }}>
+    <ScreenWrapper style={{ backgroundColor: colors.neutral1000 }}>
       <View style={styles.container}>
         <View style={styles.balanceView}>
           <View style={{ alignItems: "center" }}>
@@ -66,28 +71,29 @@ const WalletsScreen = () => {
 
 export default WalletsScreen;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "space-between",
-  },
-  balanceView: {
-    height: verticalScale(160),
-    backgroundColor: colors.black,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  wallets: {
-    flex: 1,
-    backgroundColor: colors.neutral900,
-    borderTopRightRadius: radius._30,
-    borderTopLeftRadius: radius._30,
-    borderCurve: "continuous",
-    padding: spacingX._20,
-    paddingTop: spacingY._25,
-  },
-  listStyle: {
-    paddingVertical: spacingY._25,
-    paddingTop: spacingY._15,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: "space-between",
+    },
+    balanceView: {
+      height: verticalScale(160),
+      backgroundColor: colors.neutral1000,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    wallets: {
+      flex: 1,
+      backgroundColor: colors.neutral900,
+      borderTopRightRadius: radius._30,
+      borderTopLeftRadius: radius._30,
+      borderCurve: "continuous",
+      padding: spacingX._20,
+      paddingTop: spacingY._25,
+    },
+    listStyle: {
+      paddingVertical: spacingY._25,
+      paddingTop: spacingY._15,
+    },
+  });

@@ -1,4 +1,4 @@
-import { colors } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { Icon } from "phosphor-react-native";
 import React from "react";
@@ -10,9 +10,11 @@ interface FloatingButtonProps {
   icon: Icon;
 }
 export function FloatingButton({ icon: Icon, onPress }: FloatingButtonProps) {
+  const { colors } = useTheme();
+
   return (
     <Button style={styles.floatingButton} onPress={onPress}>
-      <Icon size={verticalScale(24)} color={colors.black} weight="bold" />
+      <Icon size={verticalScale(24)} color={colors.neutral1000} weight="bold" />
     </Button>
   );
 }

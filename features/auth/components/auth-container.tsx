@@ -1,5 +1,6 @@
 import { BackButton, Button, Typo } from "@/components";
-import { colors, spacingX, spacingY } from "@/constants/theme";
+import { spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { ReactNode, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -26,6 +27,10 @@ export function AuthContainer({
   onQuestionActionPress,
   onSubmit,
 }: AuthContainerProps) {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async () => {
@@ -57,7 +62,7 @@ export function AuthContainer({
         {children}
 
         <Button onPress={handleSubmit} loading={isLoading}>
-          <Typo fontWeight={"700"} color={colors.black} size={21}>
+          <Typo fontWeight={"700"} color={colors.neutral1000} size={21}>
             {buttonText}
           </Typo>
         </Button>
@@ -80,33 +85,34 @@ export function AuthContainer({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    gap: spacingY._30,
-    paddingHorizontal: spacingX._20,
-  },
-  welcomeText: {
-    fontSize: verticalScale(20),
-    fontWeight: "bold",
-    color: colors.text,
-  },
-  form: {
-    gap: spacingY._20,
-  },
-  forgotPassword: {
-    textAlign: "right",
-    color: colors.text,
-    fontWeight: "500",
-  },
-  footer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 5,
-  },
-  footerText: {
-    textAlign: "center",
-    fontSize: verticalScale(15),
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      gap: spacingY._30,
+      paddingHorizontal: spacingX._20,
+    },
+    welcomeText: {
+      fontSize: verticalScale(20),
+      fontWeight: "bold",
+      color: colors.text,
+    },
+    form: {
+      gap: spacingY._20,
+    },
+    forgotPassword: {
+      textAlign: "right",
+      color: colors.text,
+      fontWeight: "500",
+    },
+    footer: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 5,
+    },
+    footerText: {
+      textAlign: "center",
+      fontSize: verticalScale(15),
+    },
+  });

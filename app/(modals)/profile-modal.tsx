@@ -5,7 +5,8 @@ import {
   Header,
   ModalWrapper,
 } from "@/components";
-import { colors, spacingY } from "@/constants/theme";
+import { spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { useAuth } from "@/features/auth";
 import {
   ProfileAvatar,
@@ -30,6 +31,9 @@ const ProfileModal = () => {
   const router = useRouter();
 
   const { user, updateUser } = useAuth();
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
 
   const [userData, setUserData] = useState<UpdateUserEntityType>({
     name: "",
@@ -110,22 +114,23 @@ const ProfileModal = () => {
 
 export default ProfileModal;
 
-const styles = StyleSheet.create({
-  avatarContainer: {
-    position: "relative",
-    alignSelf: "center",
-  },
-  editIcon: {
-    position: "absolute",
-    bottom: spacingY._5,
-    right: spacingY._7,
-    borderRadius: 100,
-    backgroundColor: colors.neutral100,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 4,
-    padding: spacingY._7,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    avatarContainer: {
+      position: "relative",
+      alignSelf: "center",
+    },
+    editIcon: {
+      position: "absolute",
+      bottom: spacingY._5,
+      right: spacingY._7,
+      borderRadius: 100,
+      backgroundColor: colors.neutral100,
+      shadowColor: colors.neutral1000,
+      shadowOffset: { width: 0, height: 0 },
+      shadowOpacity: 0.25,
+      shadowRadius: 10,
+      elevation: 4,
+      padding: spacingY._7,
+    },
+  });

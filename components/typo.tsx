@@ -1,4 +1,4 @@
-import { colors } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { Text, TextProps, TextStyle } from "react-native";
 
@@ -12,14 +12,16 @@ interface Props {
 }
 export const Typo = ({
   children,
-  color = colors.text,
+  color,
   fontWeight = "400",
   size,
   style,
   textProps = {},
 }: Props) => {
+  const { colors } = useTheme();
+
   const textStyle = {
-    color,
+    color: color ?? colors.text,
     fontWeight,
     fontSize: size ? verticalScale(size) : verticalScale(18),
   };

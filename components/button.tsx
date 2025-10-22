@@ -1,4 +1,5 @@
-import { colors, radius } from "@/constants/theme";
+import { radius } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import {
   StyleSheet,
@@ -21,6 +22,10 @@ export const Button = ({
   loading = false,
   onPress,
 }: Props) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   if (loading) {
     return (
       <View style={[styles.button, style, { backgroundColor: "transparent" }]}>
@@ -35,13 +40,14 @@ export const Button = ({
   );
 };
 
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: colors.primary,
-    borderRadius: radius._17,
-    borderCurve: "continuous",
-    height: verticalScale(52),
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    button: {
+      backgroundColor: colors.primary,
+      borderRadius: radius._17,
+      borderCurve: "continuous",
+      height: verticalScale(52),
+      justifyContent: "center",
+      alignItems: "center",
+    },
+  });

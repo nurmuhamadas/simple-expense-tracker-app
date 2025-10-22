@@ -1,4 +1,5 @@
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { formatDate } from "@/utils/formatter";
 import { verticalScale } from "@/utils/styling";
 import DateTimePicker, {
@@ -23,6 +24,10 @@ export const FormDatePicker = ({
   value = new Date(),
   onChange,
 }: FormDatePickerProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   const onDateChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
@@ -55,7 +60,7 @@ export const FormDatePicker = ({
           <DateTimePicker
             themeVariant="dark"
             value={value}
-            textColor={colors.white}
+            textColor={colors.neutral}
             mode="date"
             display={Platform.OS === "ios" ? "spinner" : "calendar"}
             onChange={onDateChange}
@@ -66,47 +71,48 @@ export const FormDatePicker = ({
   );
 };
 
-const styles = StyleSheet.create({
-  dateInput: {
-    flexDirection: "row",
-    height: verticalScale(54),
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: colors.neutral300,
-    borderRadius: radius._17,
-    borderCurve: "continuous",
-    paddingHorizontal: spacingX._15,
-  },
-  datePickerButton: {
-    backgroundColor: colors.neutral700,
-    alignSelf: "flex-end",
-    padding: spacingY._7,
-    marginRight: spacingY._7,
-    paddingHorizontal: spacingY._15,
-    borderRadius: radius._10,
-  },
-  iosDatePicker: {
-    flexDirection: "row",
-    height: verticalScale(54),
-    alignItems: "center",
-    justifyContent: "center",
-    fontSize: verticalScale(14),
-    borderWidth: 1,
-    color: colors.white,
-    borderColor: colors.neutral300,
-    borderRadius: radius._17,
-    borderCurve: "continuous",
-    paddingHorizontal: spacingX._15,
-  },
-  androidDatePicker: {
-    height: verticalScale(54),
-    alignItems: "center",
-    justifyContent: "center",
-    fontSize: verticalScale(14),
-    borderWidth: 1,
-    color: colors.white,
-    borderColor: colors.neutral300,
-    borderRadius: radius._17,
-    borderCurve: "continuous",
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    dateInput: {
+      flexDirection: "row",
+      height: verticalScale(54),
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: colors.neutral300,
+      borderRadius: radius._17,
+      borderCurve: "continuous",
+      paddingHorizontal: spacingX._15,
+    },
+    datePickerButton: {
+      backgroundColor: colors.neutral700,
+      alignSelf: "flex-end",
+      padding: spacingY._7,
+      marginRight: spacingY._7,
+      paddingHorizontal: spacingY._15,
+      borderRadius: radius._10,
+    },
+    iosDatePicker: {
+      flexDirection: "row",
+      height: verticalScale(54),
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: verticalScale(14),
+      borderWidth: 1,
+      color: colors.neutral,
+      borderColor: colors.neutral300,
+      borderRadius: radius._17,
+      borderCurve: "continuous",
+      paddingHorizontal: spacingX._15,
+    },
+    androidDatePicker: {
+      height: verticalScale(54),
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: verticalScale(14),
+      borderWidth: 1,
+      color: colors.neutral,
+      borderColor: colors.neutral300,
+      borderRadius: radius._17,
+      borderCurve: "continuous",
+    },
+  });

@@ -1,4 +1,5 @@
-import { colors, spacingX, spacingY } from "@/constants/theme";
+import { darkColors, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { scale, verticalScale } from "@/utils/styling";
 import { TrashIcon } from "phosphor-react-native";
 import { ReactNode, useState } from "react";
@@ -24,6 +25,10 @@ export const FormContainer = ({
   onDelete,
   onSubmit,
 }: FormContainerProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -78,7 +83,7 @@ export const FormContainer = ({
             <TrashIcon
               size={verticalScale(24)}
               weight="bold"
-              color={colors.white}
+              color={darkColors.neutral}
             />
           </Button>
         )}
@@ -88,7 +93,7 @@ export const FormContainer = ({
           onPress={handleSubmit}
           style={{ flex: 1 }}
         >
-          <Typo color={colors.black} fontWeight={"700"}>
+          <Typo color={colors.neutral1000} fontWeight={"700"}>
             {isUpdate ? updateButtonLabel : createButtonLabel}
           </Typo>
         </Button>
@@ -97,16 +102,17 @@ export const FormContainer = ({
   );
 };
 
-const styles = StyleSheet.create({
-  footer: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "center",
-    paddingHorizontal: spacingX._20,
-    gap: scale(12),
-    paddingTop: spacingY._15,
-    borderTopColor: colors.neutral700,
-    marginBottom: spacingY._5,
-    borderTopWidth: 1,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    footer: {
+      alignItems: "center",
+      flexDirection: "row",
+      justifyContent: "center",
+      paddingHorizontal: spacingX._20,
+      gap: scale(12),
+      paddingTop: spacingY._15,
+      borderTopColor: colors.neutral700,
+      marginBottom: spacingY._5,
+      borderTopWidth: 1,
+    },
+  });

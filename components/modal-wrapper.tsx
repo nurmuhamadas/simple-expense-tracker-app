@@ -1,4 +1,5 @@
-import { colors, spacingY } from "@/constants/theme";
+import { spacingY } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import React from "react";
 import { Platform, StyleSheet, View, ViewStyle } from "react-native";
 
@@ -9,13 +10,17 @@ interface ModalWrapperProps {
   children: React.ReactNode;
   bg?: string;
 }
-export const ModalWrapper = ({
-  children,
-  bg = colors.neutral800,
-  style,
-}: ModalWrapperProps) => {
+export const ModalWrapper = ({ children, bg, style }: ModalWrapperProps) => {
+  const { colors } = useTheme();
+
   return (
-    <View style={[styles.container, { backgroundColor: bg }, style]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: bg ?? colors.neutral800 },
+        style,
+      ]}
+    >
       {children}
     </View>
   );

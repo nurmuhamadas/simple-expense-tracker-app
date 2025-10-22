@@ -1,4 +1,5 @@
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, View, ViewStyle } from "react-native";
 import { Dropdown } from "react-native-element-dropdown";
@@ -20,6 +21,10 @@ export const FormDropdown = <T,>({
   selectedOption,
   setSelectedOption,
 }: FormDropdownProps<T>) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   return (
     <View style={[containerStyle, { gap: spacingY._10 }]}>
       <FormLabel optional={optional} label={label} />
@@ -44,39 +49,43 @@ export const FormDropdown = <T,>({
   );
 };
 
-const styles = StyleSheet.create({
-  dropdownContainer: {
-    height: verticalScale(54),
-    borderWidth: 1,
-    borderColor: colors.neutral300,
-    paddingHorizontal: spacingX._15,
-    borderRadius: radius._17,
-    borderCurve: "continuous",
-  },
-  dropdownItemText: { color: colors.white },
-  dropdownSelectedText: { color: colors.white, fontSize: verticalScale(14) },
-  dropdownListContainer: {
-    backgroundColor: colors.neutral900,
-    borderRadius: radius._15,
-    borderCurve: "continuous",
-    paddingVertical: spacingY._7,
-    top: 5,
-    borderColor: colors.neutral500,
-    shadowColor: colors.black,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 1,
-    shadowRadius: 15,
-    elevation: 5,
-  },
-  dropdownPlaceholder: {
-    color: colors.white,
-  },
-  dropdownItemContainer: {
-    borderRadius: radius._15,
-    marginHorizontal: spacingX._7,
-  },
-  dropdownIcon: {
-    height: verticalScale(30),
-    tintColor: colors.neutral300,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    dropdownContainer: {
+      height: verticalScale(54),
+      borderWidth: 1,
+      borderColor: colors.neutral300,
+      paddingHorizontal: spacingX._15,
+      borderRadius: radius._17,
+      borderCurve: "continuous",
+    },
+    dropdownItemText: { color: colors.neutral },
+    dropdownSelectedText: {
+      color: colors.neutral,
+      fontSize: verticalScale(14),
+    },
+    dropdownListContainer: {
+      backgroundColor: colors.neutral900,
+      borderRadius: radius._15,
+      borderCurve: "continuous",
+      paddingVertical: spacingY._7,
+      top: 5,
+      borderColor: colors.neutral500,
+      shadowColor: colors.neutral1000,
+      shadowOffset: { width: 0, height: 5 },
+      shadowOpacity: 1,
+      shadowRadius: 15,
+      elevation: 5,
+    },
+    dropdownPlaceholder: {
+      color: colors.neutral,
+    },
+    dropdownItemContainer: {
+      borderRadius: radius._15,
+      marginHorizontal: spacingX._7,
+    },
+    dropdownIcon: {
+      height: verticalScale(30),
+      tintColor: colors.neutral300,
+    },
+  });

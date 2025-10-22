@@ -1,5 +1,6 @@
 import { Header, ScreenWrapper, Typo } from "@/components";
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { darkColors, radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { useAuth } from "@/features/auth";
 import { ProfileAvatar } from "@/features/profiles";
 import { commonStyles } from "@/styles/common.styles";
@@ -7,8 +8,8 @@ import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import {
   CaretRightIcon,
-  GearSixIcon,
   LockIcon,
+  MoonStarsIcon,
   PowerIcon,
   UserIcon,
 } from "phosphor-react-native";
@@ -26,6 +27,9 @@ const ProfileScreen = () => {
   const router = useRouter();
 
   const { user, signOut } = useAuth();
+  const { colors, toggleTheme } = useTheme();
+
+  const styles = getStyles(colors);
 
   const accountOptions: AccountOptionType[] = [
     {
@@ -35,8 +39,8 @@ const ProfileScreen = () => {
       bgColor: "#6366f1",
     },
     {
-      title: "Settings",
-      icon: <GearSixIcon size={26} color={colors.white} weight="fill" />,
+      title: "Switch Theme",
+      icon: <MoonStarsIcon size={26} color={colors.white} weight="fill" />,
       // routeName: "/(modals)/profileModal",
       bgColor: "#059669",
     },
@@ -44,7 +48,7 @@ const ProfileScreen = () => {
       title: "Privacy Policy",
       icon: <LockIcon size={26} color={colors.white} weight="fill" />,
       // routeName: "/(modals)/profileModal",
-      bgColor: colors.neutral600,
+      bgColor: darkColors.neutral600,
     },
     {
       title: "Logout",
@@ -72,6 +76,10 @@ const ProfileScreen = () => {
     if (item.title === "Logout") {
       showLogoutAlert();
       return;
+    }
+
+    if (item.title === "Switch Theme") {
+      toggleTheme();
     }
 
     if (item.routeName) {
@@ -134,7 +142,7 @@ const ProfileScreen = () => {
                   <CaretRightIcon
                     size={verticalScale(20)}
                     weight="bold"
-                    color={colors.white}
+                    color={colors.neutral}
                   />
                 </TouchableOpacity>
               </Animated.View>
@@ -148,33 +156,34 @@ const ProfileScreen = () => {
 
 export default ProfileScreen;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: spacingX._20,
-  },
-  userInfo: {
-    marginTop: verticalScale(30),
-    alignItems: "center",
-    gap: spacingY._15,
-  },
-  nameContainer: {
-    gap: verticalScale(4),
-    alignItems: "center",
-  },
-  listIcon: {
-    height: verticalScale(44),
-    width: verticalScale(44),
-    backgroundColor: colors.neutral500,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: radius._15,
-    borderCurve: "continuous",
-  },
-  listItem: {
-    marginBottom: verticalScale(17),
-  },
-  accountOptions: {
-    marginTop: spacingY._35,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      paddingHorizontal: spacingX._20,
+    },
+    userInfo: {
+      marginTop: verticalScale(30),
+      alignItems: "center",
+      gap: spacingY._15,
+    },
+    nameContainer: {
+      gap: verticalScale(4),
+      alignItems: "center",
+    },
+    listIcon: {
+      height: verticalScale(44),
+      width: verticalScale(44),
+      backgroundColor: colors.neutral500,
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: radius._15,
+      borderCurve: "continuous",
+    },
+    listItem: {
+      marginBottom: verticalScale(17),
+    },
+    accountOptions: {
+      marginTop: spacingY._35,
+    },
+  });

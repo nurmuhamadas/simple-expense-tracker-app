@@ -1,6 +1,6 @@
-import { colors } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import React from "react";
-import { Dimensions, Platform, StatusBar, View, ViewStyle } from "react-native";
+import { Dimensions, Platform, View, ViewStyle } from "react-native";
 
 const { height } = Dimensions.get("window");
 
@@ -9,6 +9,8 @@ interface Props {
   children: React.ReactNode;
 }
 export const ScreenWrapper = ({ children, style }: Props) => {
+  const { colors } = useTheme();
+
   const paddingTop = Platform.OS === "ios" ? 0.06 * height : 12;
 
   return (
@@ -19,7 +21,6 @@ export const ScreenWrapper = ({ children, style }: Props) => {
         backgroundColor: colors.neutral900,
       }}
     >
-      <StatusBar barStyle="light-content" />
       {children}
     </View>
   );

@@ -1,5 +1,5 @@
 import { Input, ScreenWrapper } from "@/components";
-import { colors } from "@/constants/theme";
+import { useTheme } from "@/context/theme-context";
 import { AuthContainer, RegisterEntityType, useAuth } from "@/features/auth";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
@@ -10,6 +10,7 @@ const RegisterScreen = () => {
   const router = useRouter();
 
   const { register } = useAuth();
+  const { colors } = useTheme();
 
   const data = useRef<RegisterEntityType>({
     email: "",

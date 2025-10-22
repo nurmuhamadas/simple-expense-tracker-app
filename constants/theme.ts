@@ -1,16 +1,61 @@
 import { scale, verticalScale } from "@/utils/styling";
 
-export const colors = {
-  primary: "#a3e635",
-  primaryLight: "#0ea5e9",
-  primaryDark: "#0369a1",
-  text: "#fff",
-  textLight: "#e5e5e5",
-  textLighter: "#d4d4d4",
-  white: "#fff",
-  black: "#000",
+export const lightColors = {
+  primary: "#84cc16",
+  primaryLight: "#a3e635",
+  primaryDark: "#65a30d",
+
+  text: "#171717",
+  textLight: "#404040",
+  textLighter: "#737373",
+
+  background: "#f5f5f5",
+  card: "#ffffff",
+
   rose: "#ef4444",
-  green: "#16a34a",
+  green: "#22c55e",
+
+  white: "#ffffff",
+  black: "#000000",
+
+  loadingContainer: "rgba(255, 255, 255, 0.6)",
+
+  neutral: "#000000",
+  neutral50: "#171717",
+  neutral100: "#262626",
+  neutral200: "#404040",
+  neutral300: "#525252",
+  neutral350: "#737373",
+  neutral400: "#a3a3a3",
+  neutral500: "#CCCCCC",
+  neutral600: "#d4d4d4",
+  neutral700: "#e5e5e5",
+  neutral800: "#f5f5f5",
+  neutral900: "#fafafa",
+  neutral1000: "#ffffff",
+};
+
+export const darkColors = {
+  primary: "#a3e635",
+  primaryLight: "#bef264",
+  primaryDark: "#84cc16",
+
+  text: "#fafafa",
+  textLight: "#e5e5e5",
+  textLighter: "#a3a3a3",
+
+  background: "#171717",
+  card: "#262626",
+
+  rose: "#f87171",
+  green: "#4ade80",
+
+  white: "#ffffff",
+  black: "#000000",
+
+  loadingContainer: "rgba(0, 0, 0, 0.6)",
+
+  neutral: "#ffffff",
   neutral50: "#fafafa",
   neutral100: "#f5f5f5",
   neutral200: "#e5e5e5",
@@ -22,6 +67,7 @@ export const colors = {
   neutral700: "#404040",
   neutral800: "#262626",
   neutral900: "#171717",
+  neutral1000: "#000000",
 };
 
 export const spacingX = {

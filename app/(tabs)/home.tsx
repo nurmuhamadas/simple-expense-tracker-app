@@ -1,5 +1,6 @@
 import { FloatingButton, ScreenWrapper, Typo } from "@/components";
-import { colors, spacingX, spacingY } from "@/constants/theme";
+import { spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { useAuth } from "@/features/auth";
 import { HomeCard } from "@/features/transactions";
 import RecentTransactions from "@/features/transactions/components/recent-transactions";
@@ -12,6 +13,9 @@ const HomeScreen = () => {
   const router = useRouter();
 
   const { user } = useAuth();
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
 
   return (
     <ScreenWrapper>
@@ -54,27 +58,28 @@ const HomeScreen = () => {
 
 export default HomeScreen;
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: spacingX._20,
-    marginTop: verticalScale(8),
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: spacingX._20,
-    paddingBottom: spacingY._10,
-  },
-  searchIcon: {
-    backgroundColor: colors.neutral700,
-    padding: spacingX._10,
-    borderRadius: 50,
-  },
-  scrollViewStyle: {
-    marginTop: spacingY._10,
-    paddingBottom: verticalScale(100),
-    gap: spacingY._25,
-  },
-});
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      paddingHorizontal: spacingX._20,
+      marginTop: verticalScale(8),
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: spacingX._20,
+      paddingBottom: spacingY._10,
+    },
+    searchIcon: {
+      backgroundColor: colors.neutral700,
+      padding: spacingX._10,
+      borderRadius: 50,
+    },
+    scrollViewStyle: {
+      marginTop: spacingY._10,
+      paddingBottom: verticalScale(100),
+      gap: spacingY._25,
+    },
+  });

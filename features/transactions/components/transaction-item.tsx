@@ -1,5 +1,6 @@
 import { Typo } from "@/components";
-import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { radius, spacingX, spacingY } from "@/constants/theme";
+import { ColorType, useTheme } from "@/context/theme-context";
 import { expenseCategories, incomeCategory } from "@/features/transactions";
 import { CategoryType, TransactionDataType } from "@/types/data";
 import { formatDate, formatMoney } from "@/utils/formatter";
@@ -17,6 +18,10 @@ export const TransactionItem = ({
   index,
   onClick,
 }: TransactionItemProps) => {
+  const { colors } = useTheme();
+
+  const styles = getStyles(colors);
+
   let category: CategoryType =
     item.type === "income"
       ? incomeCategory
@@ -63,33 +68,34 @@ export const TransactionItem = ({
   );
 };
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: spacingX._12,
-    marginBottom: spacingY._12,
+const getStyles = (colors: ColorType) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: spacingX._12,
+      marginBottom: spacingY._12,
 
-    backgroundColor: colors.neutral800,
-    padding: spacingX._10,
-    paddingHorizontal: spacingY._10,
-    borderRadius: radius._17,
-  },
-  icon: {
-    height: verticalScale(44),
-    aspectRatio: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: radius._12,
-    borderCurve: "continuous",
-  },
-  categoryDes: {
-    flex: 1,
-    gap: 2.5,
-  },
-  amountDate: {
-    alignItems: "flex-end",
-    gap: 3,
-  },
-});
+      backgroundColor: colors.neutral800,
+      padding: spacingX._10,
+      paddingHorizontal: spacingY._10,
+      borderRadius: radius._17,
+    },
+    icon: {
+      height: verticalScale(44),
+      aspectRatio: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      borderRadius: radius._12,
+      borderCurve: "continuous",
+    },
+    categoryDes: {
+      flex: 1,
+      gap: 2.5,
+    },
+    amountDate: {
+      alignItems: "flex-end",
+      gap: 3,
+    },
+  });
