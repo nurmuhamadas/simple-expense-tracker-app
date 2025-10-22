@@ -1,6 +1,6 @@
 import { Input, ScreenWrapper, Typo } from "@/components";
 import { colors } from "@/constants/theme";
-import { AuthContainer, useAuth } from "@/features/auth";
+import { AuthContainer, LoginEntityType, useAuth } from "@/features/auth";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon } from "phosphor-react-native";
@@ -11,14 +11,20 @@ const LoginScreen = () => {
 
   const { login } = useAuth();
 
-  const emailRef = useRef("");
-  const passwordRef = useRef("");
+  const data = useRef<LoginEntityType>({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (key: keyof LoginEntityType, value: string) => {
+    data.current = {
+      ...data.current,
+      [key]: value,
+    };
+  };
 
   const handleSubmit = async () => {
-    await login({
-      email: emailRef.current,
-      password: passwordRef.current,
-    });
+    await login(data.current);
   };
 
   return (
@@ -35,7 +41,7 @@ const LoginScreen = () => {
       >
         <Input
           placeholder="Enter your email"
-          onChangeText={(value) => (emailRef.current = value)}
+          onChangeText={(value) => handleChange("email", value)}
           icon={
             <AtIcon
               size={verticalScale(26)}
@@ -47,7 +53,7 @@ const LoginScreen = () => {
         <Input
           placeholder="Enter your password"
           secureTextEntry
-          onChangeText={(value) => (passwordRef.current = value)}
+          onChangeText={(value) => handleChange("password", value)}
           icon={
             <LockIcon
               size={verticalScale(26)}

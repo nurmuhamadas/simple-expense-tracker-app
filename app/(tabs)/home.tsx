@@ -1,11 +1,8 @@
 import { FloatingButton, ScreenWrapper, Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { useAuth } from "@/features/auth";
-import {
-  HomeCard,
-  TransactionList,
-  useRecentTransactions,
-} from "@/features/transactions";
+import { HomeCard } from "@/features/transactions";
+import RecentTransactions from "@/features/transactions/components/recent-transactions";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { MagnifyingGlassIcon, PlusIcon } from "phosphor-react-native";
@@ -15,8 +12,6 @@ const HomeScreen = () => {
   const router = useRouter();
 
   const { user } = useAuth();
-
-  const { loading, data } = useRecentTransactions();
 
   return (
     <ScreenWrapper>
@@ -45,12 +40,7 @@ const HomeScreen = () => {
         >
           <HomeCard />
 
-          <TransactionList
-            data={data}
-            title="Recent Transactions"
-            loading={loading}
-            emptyListMessage="No transaction added."
-          />
+          <RecentTransactions userId={user?.id} />
         </ScrollView>
 
         <FloatingButton

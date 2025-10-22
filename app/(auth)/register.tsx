@@ -1,6 +1,6 @@
 import { Input, ScreenWrapper } from "@/components";
 import { colors } from "@/constants/theme";
-import { AuthContainer, useAuth } from "@/features/auth";
+import { AuthContainer, RegisterEntityType, useAuth } from "@/features/auth";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { AtIcon, LockIcon, UserIcon } from "phosphor-react-native";
@@ -11,16 +11,21 @@ const RegisterScreen = () => {
 
   const { register } = useAuth();
 
-  const emailRef = useRef("");
-  const nameRef = useRef("");
-  const passwordRef = useRef("");
+  const data = useRef<RegisterEntityType>({
+    email: "",
+    name: "",
+    password: "",
+  });
+
+  const handleChange = (key: keyof RegisterEntityType, value: string) => {
+    data.current = {
+      ...data.current,
+      [key]: value,
+    };
+  };
 
   const handleSubmit = async () => {
-    await register({
-      email: emailRef.current,
-      password: passwordRef.current,
-      name: nameRef.current,
-    });
+    await register(data.current);
   };
 
   return (
@@ -37,7 +42,8 @@ const RegisterScreen = () => {
       >
         <Input
           placeholder="Enter your name"
-          onChangeText={(value) => (nameRef.current = value)}
+          textContentType="name"
+          onChangeText={(value) => handleChange("name", value)}
           icon={
             <UserIcon
               size={verticalScale(26)}
@@ -48,7 +54,8 @@ const RegisterScreen = () => {
         />
         <Input
           placeholder="Enter your email"
-          onChangeText={(value) => (emailRef.current = value)}
+          textContentType="emailAddress"
+          onChangeText={(value) => handleChange("email", value)}
           icon={
             <AtIcon
               size={verticalScale(26)}
@@ -60,7 +67,7 @@ const RegisterScreen = () => {
         <Input
           placeholder="Enter your password"
           secureTextEntry
-          onChangeText={(value) => (passwordRef.current = value)}
+          onChangeText={(value) => handleChange("password", value)}
           icon={
             <LockIcon
               size={verticalScale(26)}
