@@ -22,7 +22,7 @@ const StatisticsScreen = () => {
 
   const { data, loading, transactions } = useGetTransactionStats(
     user?.id ?? "",
-    (statType[activeIndex] as StatTypeType) ?? "Last Week"
+    (statType[activeIndex] as StatTypeType) ?? "Last 7 Days"
   );
 
   const mappedData = data.map((item) => ({

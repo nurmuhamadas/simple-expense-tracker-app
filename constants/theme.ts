@@ -47,7 +47,7 @@ export const darkColors = {
   background: "#171717",
   card: "#262626",
 
-  rose: "#f87171",
+  rose: "#ef4444",
   green: "#4ade80",
 
   white: "#ffffff",

@@ -7,7 +7,10 @@ import {
   mapLast7DaysData,
 } from "../utils";
 
-export const useGetTransactionStats = (userId: string, type: StatTypeType) => {
+export const useGetTransactionStats = (
+  userId: string,
+  type: StatTypeType = "Last 7 Days"
+) => {
   const endDate = new Date();
   let startDate = new Date();
 

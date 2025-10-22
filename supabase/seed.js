@@ -1,8 +1,8 @@
 import { faker } from "@faker-js/faker";
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = "https://kwhpoudhjhbfvwbixxcn.supabase.co";
-const SUPABASE_SECRET_KEY = "sb_secret_FUHnUcmmCOLvm9C-7jeB3Q_N-uKwM6_";
+const SUPABASE_URL = "your_supabase_url";
+const SUPABASE_SECRET_KEY = "your_supabase_secret_key";
 
 if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
   throw new Error("Supabase URL or Secret Key not found.");

@@ -108,12 +108,13 @@ export const getTransactionsByTimeRangeService = async ({
   startTime: Date;
   endTime: Date;
 }) => {
+  console.log(startTime, endTime);
   const { data, error } = await supabase
     .from("transactions")
     .select("*")
-    .gte("created_at", startTime.toISOString())
-    .lte("created_at", endTime.toISOString())
     .eq("user_id", userId)
+    .gte("date", startTime.toISOString())
+    .lte("date", endTime.toISOString())
     .order("created_at", { ascending: false });
 
   if (error || !data) throw new ClientError(error.message);

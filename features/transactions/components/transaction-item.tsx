@@ -30,8 +30,8 @@ export const TransactionItem = ({
   return (
     <Animated.View entering={FadeInDown.delay(index * 50)}>
       <TouchableOpacity style={styles.row} onPress={() => onClick(item)}>
-        <View style={[styles.icon, { backgroundColor: category.bgColor }]}>
-          {category.icon && (
+        <View style={[styles.icon, { backgroundColor: category?.bgColor }]}>
+          {category?.icon && (
             <category.icon
               size={verticalScale(25)}
               weight="fill"
@@ -41,7 +41,7 @@ export const TransactionItem = ({
         </View>
 
         <View style={styles.categoryDes}>
-          <Typo size={16}>{category.label}</Typo>
+          <Typo size={16}>{category?.label}</Typo>
           <Typo
             size={12}
             color={colors.neutral400}

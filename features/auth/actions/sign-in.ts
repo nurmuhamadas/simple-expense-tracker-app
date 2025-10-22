@@ -22,8 +22,8 @@ export const signInAction = async (
       imageUrl: userResult.image_url || undefined,
     };
 
-    return getSuccessResponse(user, "User created successfully");
+    return getSuccessResponse(user, "Sign in successfully");
   } catch (error) {
-    return getErrorResponse("Register Error", error as Error);
+    return getErrorResponse("Sign in Error", error as Error);
   }
 };

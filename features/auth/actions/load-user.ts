@@ -17,8 +17,8 @@ export const loadUserAction = async (): Promise<Response<UserEntityType>> => {
       imageUrl: userResult.image_url || undefined,
     };
 
-    return getSuccessResponse(user, "User created successfully");
+    return getSuccessResponse(user, "User loaded successfully");
   } catch (error) {
-    return getErrorResponse("Register Error", error as Error);
+    return getErrorResponse("Load User Error", error as Error);
   }
 };
