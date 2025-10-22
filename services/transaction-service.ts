@@ -100,20 +100,23 @@ export const getTransactionByIdService = async (
 };
 
 export const getTransactionsByTimeRangeService = async ({
+  userId,
   startTime,
   endTime,
 }: {
+  userId: string;
   startTime: Date;
   endTime: Date;
 }) => {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("transactions")
     .select("*")
-    .gte("created_at", endTime)
-    .lte("created_at", startTime)
+    .gte("created_at", startTime.toISOString())
+    .lte("created_at", endTime.toISOString())
+    .eq("user_id", userId)
     .order("created_at", { ascending: false });
 
-  if (!data) return [];
+  if (error || !data) throw new ClientError(error.message);
 
   return data;
 };
@@ -127,14 +130,14 @@ export const getTransactionsService = async ({
   limit?: number;
   offset?: number;
 }) => {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("transactions")
     .select("*")
     .order("created_at", { ascending: false })
     .range(offset, offset + limit)
     .eq("user_id", userId);
 
-  if (!data) return [];
+  if (error || !data) throw new ClientError(error.message);
 
   return data;
 };

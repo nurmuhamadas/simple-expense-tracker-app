@@ -1,58 +1,33 @@
 import { Header, Loading, ScreenWrapper } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
+import { useAuth } from "@/features/auth";
+import { StatTypeType, useGetTransactionStats } from "@/features/statistics";
+import { TransactionList } from "@/features/transactions";
 import { scale, verticalScale } from "@/utils/styling";
 import SegmentedControl from "@react-native-segmented-control/segmented-control";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { BarChart } from "react-native-gifted-charts";
 
+const statType = ["Last 7 Days", "Last 30 Days", "Last 12 Months"];
+
 const StatisticsScreen = () => {
+  const { user } = useAuth();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [chartData, setChartData] = useState([
-    { value: 50, value2: 60 },
-    { value: 80, value2: 60 },
-    { value: 90, value2: 60 },
-    { value: 70, value2: 60 },
-  ]);
+  const { data, loading, transactions } = useGetTransactionStats(
+    user?.id ?? "",
+    (statType[activeIndex] as StatTypeType) ?? "Last Week"
+  );
 
-  const getWeeklyStats = () => {
-    setChartData([
-      { value: 50, value2: 60 },
-      { value: 80, value2: 60 },
-      { value: 90, value2: 60 },
-      { value: 70, value2: 60 },
-    ]);
-  };
-
-  const getMonthlyStats = () => {
-    setChartData([
-      { value: 50, value2: 60 },
-      { value: 80, value2: 60 },
-      { value: 90, value2: 60 },
-      { value: 70, value2: 60 },
-    ]);
-  };
-
-  const getYearlyStats = () => {
-    setChartData([
-      { value: 50, value2: 60 },
-      { value: 80, value2: 60 },
-      { value: 90, value2: 60 },
-      { value: 70, value2: 60 },
-    ]);
-  };
-
-  useEffect(() => {
-    if (activeIndex === 0) {
-      getWeeklyStats();
-    } else if (activeIndex === 1) {
-      getMonthlyStats();
-    } else {
-      getYearlyStats();
-    }
-  }, [activeIndex]);
+  const mappedData = data.map((item) => ({
+    value: item.amount,
+    label: item.type === "expense" ? item.label : undefined,
+    spacing: item.type === "expense" ? 5 : undefined,
+    labelWidth: item.type === "expense" ? 40 : undefined,
+    labelTextStyle: item.type === "expense" ? { color: "white" } : undefined,
+    frontColor: item.type === "expense" ? "#ef4444" : "#a3e635",
+  }));
 
   return (
     <ScreenWrapper>
@@ -70,7 +45,7 @@ const StatisticsScreen = () => {
           showsVerticalScrollIndicator={false}
         >
           <SegmentedControl
-            values={["Weekly", "Monthly", "Yearly"]}
+            values={statType}
             selectedIndex={activeIndex}
             onChange={(event) => {
               setActiveIndex(event.nativeEvent.selectedSegmentIndex);
@@ -84,9 +59,10 @@ const StatisticsScreen = () => {
           />
 
           <View style={styles.chartContainer}>
-            {chartData.length > 0 ? (
+            {mappedData.length > 0 ? (
               <BarChart
-                data={chartData}
+                key={activeIndex}
+                data={mappedData}
                 barWidth={scale(12)}
                 spacing={[1, 2].includes(activeIndex) ? scale(25) : scale(16)}
                 roundedTop
@@ -110,11 +86,20 @@ const StatisticsScreen = () => {
               <View style={styles.noChart} />
             )}
 
-            {isLoading && (
+            {loading && (
               <View style={styles.chartLoadingContainer}>
                 <Loading color={colors.white} />
               </View>
             )}
+          </View>
+
+          <View style={{ marginTop: 12 }}>
+            <TransactionList
+              data={transactions}
+              title="Transactions"
+              loading={loading}
+              emptyListMessage="No transactions."
+            />
           </View>
         </ScrollView>
       </View>
