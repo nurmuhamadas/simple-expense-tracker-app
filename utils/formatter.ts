@@ -8,3 +8,10 @@ export const formatDate = (
     day: "numeric",
   });
 };
+
+export const formatMoney = (amount: number, locale: Intl.LocalesArgument) => {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "USD",
+  }).format(amount);
+};

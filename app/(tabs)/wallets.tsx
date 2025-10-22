@@ -2,6 +2,7 @@ import { Loading, ScreenWrapper, Typo } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { WalletListItem, useGetWallets } from "@/features/wallets";
 import { commonStyles } from "@/styles/common.styles";
+import { formatMoney } from "@/utils/formatter";
 import { verticalScale } from "@/utils/styling";
 import { useRouter } from "expo-router";
 import { PlusCircleIcon } from "phosphor-react-native";
@@ -22,7 +23,7 @@ const WalletsScreen = () => {
         <View style={styles.balanceView}>
           <View style={{ alignItems: "center" }}>
             <Typo size={45} fontWeight={"500"}>
-              ${getTotalBalance()?.toFixed(2)}
+              {formatMoney(getTotalBalance(), "en")}
             </Typo>
             <Typo size={16} color={colors.neutral300}>
               Total Balance

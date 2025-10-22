@@ -1,6 +1,7 @@
 import { Typo } from "@/components";
 import { colors, spacingX, spacingY } from "@/constants/theme";
 import { useGetWalletTotals } from "@/features/wallets";
+import { formatMoney } from "@/utils/formatter";
 import { scale, verticalScale } from "@/utils/styling";
 import { ImageBackground } from "expo-image";
 import {
@@ -32,7 +33,7 @@ export const HomeCard = () => {
             />
           </View>
           <Typo color={colors.black} size={30} fontWeight={"bold"}>
-            ${loading ? "--.--" : totals.balance.toFixed(2)}
+            {loading ? "--.--" : formatMoney(totals.balance, "en")}
           </Typo>
         </View>
 
@@ -53,7 +54,7 @@ export const HomeCard = () => {
 
             <View style={{ alignSelf: "center" }}>
               <Typo size={17} color={colors.green} fontWeight={"600"}>
-                ${loading ? "--.--" : totals.income.toFixed(2)}
+                {loading ? "--.--" : formatMoney(totals.income, "en")}
               </Typo>
             </View>
           </View>
@@ -73,7 +74,7 @@ export const HomeCard = () => {
 
             <View style={{ alignSelf: "center" }}>
               <Typo size={17} color={colors.rose} fontWeight={"600"}>
-                ${loading ? "--.--" : totals.expense.toFixed(2)}
+                {loading ? "--.--" : formatMoney(totals.expense, "en")}
               </Typo>
             </View>
           </View>

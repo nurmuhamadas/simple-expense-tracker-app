@@ -68,9 +68,9 @@ const StatisticsScreen = () => {
                 roundedTop
                 roundedBottom
                 hideRules
-                yAxisLabelPrefix="$"
                 yAxisThickness={0}
                 xAxisThickness={0}
+                yAxisLabelPrefix="$"
                 yAxisLabelWidth={
                   [1, 2].includes(activeIndex) ? scale(38) : scale(35)
                 }

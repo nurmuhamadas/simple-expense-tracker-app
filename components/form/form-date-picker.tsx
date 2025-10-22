@@ -1,5 +1,5 @@
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
-import { formatDate } from "@/utils/date";
+import { formatDate } from "@/utils/formatter";
 import { verticalScale } from "@/utils/styling";
 import DateTimePicker, {
   DateTimePickerEvent,

@@ -1,6 +1,7 @@
 import { useAuth } from "@/features/auth";
 import { useFetchData } from "@/hooks/use-fetch-data";
 import { getAllUserWalletsService } from "@/services/wallet-service";
+import { formatMoney } from "@/utils/formatter";
 
 export const useGetWalletOptions = () => {
   const { user } = useAuth();
@@ -11,7 +12,7 @@ export const useGetWalletOptions = () => {
 
   const walletOptions =
     query?.data?.map((wallet) => ({
-      label: `${wallet.name} ($${wallet.amount})`,
+      label: `${wallet.name} (${formatMoney(wallet.amount, "en")})`,
       value: wallet.id,
     })) ?? [];
 

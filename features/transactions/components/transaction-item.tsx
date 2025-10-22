@@ -2,7 +2,7 @@ import { Typo } from "@/components";
 import { colors, radius, spacingX, spacingY } from "@/constants/theme";
 import { expenseCategories, incomeCategory } from "@/features/transactions";
 import { CategoryType, TransactionDataType } from "@/types/data";
-import { formatDate } from "@/utils/date";
+import { formatDate, formatMoney } from "@/utils/formatter";
 import { verticalScale } from "@/utils/styling";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -51,7 +51,8 @@ export const TransactionItem = ({
             fontWeight={"500"}
             color={item.type === "income" ? colors.primary : colors.rose}
           >
-            {item.type === "income" ? "+" : "-"} ${item.amount}
+            {item.type === "income" ? "+" : "-"}
+            {formatMoney(item.amount, "en")}
           </Typo>
           <Typo size={13} color={colors.neutral400}>
             {formatDate(item.date)}
